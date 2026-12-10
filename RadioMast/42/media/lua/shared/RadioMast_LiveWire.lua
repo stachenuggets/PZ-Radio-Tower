@@ -11,7 +11,7 @@ elseif not (LiveWire and LiveWire.API and LiveWire.API.registerConsumer) then
 else
     local ok, why = LiveWire.API.registerConsumer("RadioMast", {
         sprites = RadioMast.SPRITE_LIST,
-        powerConsumption = function(o) return RadioMast.WATTS end,
+        powerConsumption = function(o) return RadioMast.opt("Watts") end,
         category = "radio",
         circuit = "equipment",
         link = { level = 2 },   -- can be wired to an inverter (Electrical level 2)

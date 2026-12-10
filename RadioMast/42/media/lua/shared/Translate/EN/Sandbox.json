@@ -1,0 +1,21 @@
+{
+    "Sandbox_RadioMast": "Radio Tower",
+    "Sandbox_RadioMast_Radius": "Boost radius",
+    "Sandbox_RadioMast_Radius_tooltip": "Radios within this many tiles of a powered tower get the boosted range.",
+    "Sandbox_RadioMast_BoostRange": "Boosted range",
+    "Sandbox_RadioMast_BoostRange_tooltip": "Transmit range given to radios near a powered tower. The map is about 20000 tiles wide.",
+    "Sandbox_RadioMast_RequirePower": "Towers need power",
+    "Sandbox_RadioMast_RequirePower_tooltip": "Off: towers always work. On: they need mains power (before the shutoff), a generator or Live Wire.",
+    "Sandbox_RadioMast_Watts": "Power draw (W)",
+    "Sandbox_RadioMast_Watts_tooltip": "Power a running tower draws from a Live Wire network.",
+    "Sandbox_RadioMast_WearDays": "Days until worn out",
+    "Sandbox_RadioMast_WearDays_tooltip": "In-game days a running tower lasts before it needs repairs. 0 = never wears out.",
+    "Sandbox_RadioMast_AttractRadius": "Noise radius",
+    "Sandbox_RadioMast_AttractRadius_tooltip": "How far zombies hear a running tower. 0 = silent.",
+    "Sandbox_RadioMast_NetworkFrequency": "Network frequency",
+    "Sandbox_RadioMast_NetworkFrequency_tooltip": "Radios tuned to this frequency, near a powered tower, hear general-channel messages.",
+    "Sandbox_RadioMast_MaxMessages": "Messages per tower",
+    "Sandbox_RadioMast_MaxMessages_tooltip": "How many messages each tower keeps. Older ones are dropped.",
+    "Sandbox_RadioMast_KitLoot": "Kit loot multiplier",
+    "Sandbox_RadioMast_KitLoot_tooltip": "How often the Radio Tower Kit is found as loot (ham radio shops, army electronics storage, radio factories, control rooms). 1 = default, 0 = never found, only crafted. Applies to containers not yet looted."
+}

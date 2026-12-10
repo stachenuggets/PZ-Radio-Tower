@@ -1,5 +1,10 @@
 require "TimedActions/ISBaseTimedAction"
 require "ISUI/ISTextBox"
+require "RadioMast_Config"
+
+-- Building a tower from its kit, and repairing a worn one.
+
+-- ---------------------------------------------------------------- build
 
 ISPlaceRadioMast = ISBaseTimedAction:derive("ISPlaceRadioMast")
 
@@ -39,24 +44,24 @@ function ISPlaceRadioMast:new(character, square, name)
     return o
 end
 
-local function onFill(playerNum, context, items)
+local function onFillInventory(playerNum, context, items)
     local player = getSpecificPlayer(playerNum)
     for _, entry in ipairs(items) do
         local it = entry
         if not instanceof(entry, "InventoryItem") then it = entry.items and entry.items[1] end
         if it and it:getFullType() == "RadioMast.RadioMastKit" then
-            local opt = context:addOption("Build Radio Tower", player, function(p)
+            context:addOption(getText("ContextMenu_RadioMast_Build"), player, function(p)
                 local sq = p:getSquare()
                 if not sq or not footprintClear(sq) then
-                    p:Say("I need a clear outdoor area, four squares wide.")
+                    p:Say(getText("IGUI_RadioMast_NeedSpace"))
                     return
                 end
-                -- the builder names the mast; the name is all other factions ever see of it
+                -- the builder names the tower; the name is all other factions ever see of it
                 local modal = ISTextBox:new(getCore():getScreenWidth() / 2 - 160, getCore():getScreenHeight() / 2 - 60,
-                    320, 120, "Name this radio tower:", "", nil, function(_, button)
+                    320, 120, getText("IGUI_RadioMast_NamePrompt"), "", nil, function(_, button)
                         if button.internal ~= "OK" then return end
                         local name = button.parent.entry:getText():gsub("^%s+", ""):gsub("%s+$", "")
-                        if name == "" then p:Say("The tower needs a name.") return end
+                        if name == "" then p:Say(getText("IGUI_RadioMast_NeedName")) return end
                         ISTimedActionQueue.add(ISPlaceRadioMast:new(p, sq, string.sub(name, 1, 24)))
                     end, playerNum)
                 modal:initialise()
@@ -67,4 +72,30 @@ local function onFill(playerNum, context, items)
     end
 end
 
-Events.OnFillInventoryObjectContextMenu.Add(onFill)
+Events.OnFillInventoryObjectContextMenu.Add(onFillInventory)
+
+-- ---------------------------------------------------------------- repair
+
+ISRepairRadioTower = ISBaseTimedAction:derive("ISRepairRadioTower")
+
+function ISRepairRadioTower:isValid()
+    return true
+end
+
+function ISRepairRadioTower:start()
+    self:setActionAnim("Loot")
+end
+
+function ISRepairRadioTower:perform()
+    sendClientCommand(self.character, "RadioMast", "repair", { key = self.key })
+    ISBaseTimedAction.perform(self)
+end
+
+function ISRepairRadioTower:new(character, key)
+    local o = ISBaseTimedAction.new(self, character)
+    o.key = key
+    o.maxTime = 200
+    o.stopOnWalk = true
+    o.stopOnRun = true
+    return o
+end

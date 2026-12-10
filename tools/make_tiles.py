@@ -280,7 +280,7 @@ def build():
 
     mast_props = [
         ("BlocksPlacement", ""), ("CanScrap", ""), ("CustomItem", "RadioMast.RadioMastUnit"),
-        ("CustomName", "Radio Mast"), ("Facing", "S"), ("GroupName", "Radio Mast"),
+        ("CustomName", "Cabinet"), ("Facing", "S"), ("GroupName", "Radio Tower"),
         ("IsMoveAble", ""), ("IsoType", "IsoRadio"), ("Material", "Electric"),
         ("PickUpWeight", "400"), ("signal", "radio"), ("solidtrans", ""),
     ]

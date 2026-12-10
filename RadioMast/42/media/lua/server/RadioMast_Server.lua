@@ -1,12 +1,36 @@
 require "RadioMast_Config"
 
 local MODDATA = "RadioMastList"
+local LIMBO_HOURS = 72        -- a tower that vanished is remembered this long (moving it keeps its mail)
 
 local function masts()
     return ModData.getOrCreate(MODDATA)
 end
 
 local function key(x, y, z) return x .. "," .. y .. "," .. z end
+
+local function now()
+    return getGameTime():getWorldAgeHours()
+end
+
+local function onlinePlayers()
+    local out = {}
+    if isServer() then
+        local list = getOnlinePlayers()
+        for i = 0, list:size() - 1 do out[#out + 1] = list:get(i) end
+    else
+        for i = 0, getNumActivePlayers() - 1 do
+            local p = getSpecificPlayer(i)
+            if p then out[#out + 1] = p end
+        end
+    end
+    return out
+end
+
+local function factionNameOf(player)
+    local f = Faction.getPlayerFaction(player)
+    return f and f:getName() or nil
+end
 
 local SPRITE_SET = {}
 for _, n in ipairs(RadioMast.SPRITE_LIST) do SPRITE_SET[n] = true end
@@ -35,12 +59,9 @@ local function setAlert(obj, on)
 end
 
 -- ---------- the rest of the structure ----------
--- The mast is a 4x4-square structure three storeys tall (slab, legs, tower). The radio
+-- The mast is a 4x4-square structure four storeys tall (pad, legs, tower). The radio
 -- cabinet is the mast object itself; every other square/storey holds a plain object with its
 -- own piece of the sprite (the game limits a sprite to one square and one storey).
-
-local PIECE_SET = {}
-for _, p in ipairs(RadioMast.PIECES) do PIECE_SET[p[4]] = true end
 
 local function hasSprite(sq, name)
     local objs = sq:getObjects()
@@ -138,23 +159,71 @@ local function footprintClear(x, y, z)
     return true
 end
 
-local function register(o)
-    local sq = o:getSquare()
-    if sq and isMastObject(o) then
-        local k = key(sq:getX(), sq:getY(), sq:getZ())
-        if not masts()[k] then
-            masts()[k] = { x = sq:getX(), y = sq:getY(), z = sq:getZ(),
-                           name = "Unnamed mast" }
-        end
-        return masts()[k]
-    end
+-- ---------- registry ----------
+
+-- a tower whose object is gone from a loaded square (picked up, or destroyed)
+local function vanished(m)
+    if m.gone then return true end
+    local sq = getCell():getGridSquare(m.x, m.y, m.z)
+    return sq ~= nil and findMast(sq) == nil
 end
 
--- masts also appear when one is moved (picked up and placed again) or its square loads
-Events.OnObjectAdded.Add(register)
+-- Moving a tower (pick it up, place it again) gives the game a fresh object, so the old entry
+-- is adopted by the new one: same name, mail and condition. The placer is the closest player;
+-- the entry must belong to that player or their faction.
+local function adopt(newEntry, o)
+    local sq = o:getSquare()
+    local placer, best
+    for _, p in ipairs(onlinePlayers()) do
+        local d = IsoUtils.DistanceTo(p:getX(), p:getY(), sq:getX() + 0.5, sq:getY() + 0.5)
+        if d <= 8 and (not best or d < best) then placer, best = p, d end
+    end
+    if not placer then return nil end
+    local fac = factionNameOf(placer)
+    local pick, pickKey, pickAge
+    for k, m in pairs(masts()) do
+        if m ~= newEntry and vanished(m) then
+            local mine = (m.faction and m.faction == fac) or (not m.faction and m.owner == placer:getUsername())
+            if mine then
+                local age = m.gone and (now() - m.gone) or 0
+                if not pickAge or age < pickAge then pick, pickKey, pickAge = m, k, age end
+            end
+        end
+    end
+    return pick, pickKey
+end
+
+local function register(o, noAdopt)
+    local sq = o:getSquare()
+    if not (sq and isMastObject(o)) then return nil end
+    local k = key(sq:getX(), sq:getY(), sq:getZ())
+    local m = masts()[k]
+    if m then
+        m.gone = nil
+        return m
+    end
+    m = { x = sq:getX(), y = sq:getY(), z = sq:getZ(), name = "Unnamed tower", cond = 100 }
+    if not noAdopt then
+        local old, oldKey = adopt(m, o)
+        if old then
+            removePad(old)
+            removePieces(old)
+            masts()[oldKey] = nil
+            old.x, old.y, old.z, old.gone, old.pad = m.x, m.y, m.z, nil, nil
+            m = old
+        end
+    end
+    masts()[k] = m
+    return m
+end
+
+-- towers also appear when one is moved or when their square loads. While one is being built
+-- from a kit (`building`) the event must not mistake it for a moved tower.
+local building = false
+Events.OnObjectAdded.Add(function(o) register(o, building) end)
 Events.LoadGridsquare.Add(function(sq)
     local objs = sq:getObjects()
-    for i = 0, objs:size() - 1 do register(objs:get(i)) end
+    for i = 0, objs:size() - 1 do register(objs:get(i), true) end
 end)
 
 -- ---------- power ----------
@@ -167,8 +236,10 @@ local function gridPowerOn()
             < SandboxVars.ElecShutModifier
 end
 
-local function mastPowered(obj, sq)
-    if not RadioMast.REQUIRE_POWER then return true end
+-- returns powered, reason ("broken" when worn out)
+local function mastPowered(obj, sq, m)
+    if m and (m.cond or 100) <= 0 then return false, "broken" end
+    if not RadioMast.opt("RequirePower") then return true end
     if gridPowerOn() or sq:haveElectricity() then return true end
     if LiveWire and LiveWire.API and LiveWire.API.consumerPowered then
         return LiveWire.API.consumerPowered(obj) == true
@@ -176,16 +247,26 @@ local function mastPowered(obj, sq)
     return false
 end
 
--- masts that are loaded and powered right now: { {x=,y=,z=}, ... }
+-- towers that are loaded and powered right now
 local active = {}
+
+local function nearTower(x, y)
+    local r2 = RadioMast.opt("Radius") ^ 2
+    for _, m in ipairs(active) do
+        local dx, dy = x - m.x, y - m.y
+        if dx * dx + dy * dy <= r2 then return true end
+    end
+    return false
+end
 
 -- ---------- boosting ----------
 
 local function boost(dd, md)
     if not dd then return end
+    local range = RadioMast.opt("BoostRange")
     if md.RM_base == nil then md.RM_base = dd:getTransmitRange() end
-    if dd:getTransmitRange() < RadioMast.BOOST_RANGE then
-        dd:setTransmitRange(RadioMast.BOOST_RANGE)
+    if dd:getTransmitRange() < range then
+        dd:setTransmitRange(range)
         if dd.transmitDeviceDataState then pcall(dd.transmitDeviceDataState, dd) end
     end
 end
@@ -195,15 +276,6 @@ local function restore(dd, md)
     dd:setTransmitRange(md.RM_base)
     md.RM_base = nil
     if dd.transmitDeviceDataState then pcall(dd.transmitDeviceDataState, dd) end
-end
-
-local function nearAnyMast(x, y, z)
-    local r2 = RadioMast.RADIUS * RadioMast.RADIUS
-    for _, m in ipairs(active) do
-        local dx, dy = x - m.x, y - m.y
-        if dx * dx + dy * dy <= r2 then return true end
-    end
-    return false
 end
 
 local function processContainer(inv, near)
@@ -221,25 +293,9 @@ local function processContainer(inv, near)
     end
 end
 
-local function processPlayers()
-    local list = isServer() and getOnlinePlayers() or nil
-    local players = {}
-    if list then
-        for i = 0, list:size() - 1 do players[#players + 1] = list:get(i) end
-    else
-        for i = 0, getNumActivePlayers() - 1 do
-            local p = getSpecificPlayer(i)
-            if p then players[#players + 1] = p end
-        end
-    end
-    for _, p in ipairs(players) do
-        processContainer(p:getInventory(), nearAnyMast(p:getX(), p:getY(), p:getZ()))
-    end
-end
-
 local function processWorldRadios(m, powered)
     local cell = getCell()
-    local R = RadioMast.RADIUS
+    local R = RadioMast.opt("Radius")
     for x = m.x - R, m.x + R do
         for y = m.y - R, m.y + R do
             for z = 0, 3 do
@@ -261,30 +317,54 @@ local function processWorldRadios(m, powered)
     end
 end
 
+-- ---------- the minute tick ----------
+
 local function tick()
     local list = masts()
     active = {}
+    local t = now()
+    local wearDays = RadioMast.opt("WearDays")
+    local noise = RadioMast.opt("AttractRadius")
     for k, m in pairs(list) do
         local sq = getCell():getGridSquare(m.x, m.y, m.z)
         if sq then
             local obj = findMast(sq)
             if not obj then
-                removePad(m)
-                removePieces(m)
-                if RadioMast.onMastRemoved then RadioMast.onMastRemoved(m) end
-                list[k] = nil -- mast was destroyed
+                if not m.gone then
+                    -- picked up or destroyed: tidy the structure, keep the entry for a while so
+                    -- a moved tower can claim its name, mail and condition
+                    m.gone = t
+                    m.on, m.unread = false, 0
+                    removePad(m)
+                    removePieces(m)
+                end
             else
+                m.gone = nil
                 ensurePieces(m)
                 if not m.pad then buildPad(m) end
-                local powered = mastPowered(obj, sq)
+                local powered = mastPowered(obj, sq, m)
                 m.on = powered
+                if powered then
+                    active[#active + 1] = m
+                    if wearDays > 0 then
+                        m.cond = math.max(0, (m.cond or 100) - 100 / (wearDays * 24 * 60))
+                    end
+                    if noise > 0 then
+                        addSound(obj, m.x, m.y, m.z, noise, noise)
+                    end
+                end
                 setAlert(obj, powered and (m.unread or 0) > 0)
-                if powered then active[#active + 1] = m end
                 processWorldRadios(m, powered)
             end
         end
+        if m.gone and t - m.gone > LIMBO_HOURS then
+            if RadioMast.onMastRemoved then RadioMast.onMastRemoved(m) end
+            list[k] = nil
+        end
     end
-    processPlayers()
+    for _, p in ipairs(onlinePlayers()) do
+        processContainer(p:getInventory(), nearTower(p:getX(), p:getY()))
+    end
 end
 
 Events.EveryOneMinute.Add(tick)
@@ -312,25 +392,82 @@ local function onClientCommand(module, command, player, args)
 
     local obj = IsoRadio.new(getCell(), sq, getSprite(RadioMast.MAST_SPRITE))
     obj:setDeviceData(deviceData)
+    building = true
     sq:AddSpecialObject(obj)
+    building = false
     obj:transmitCompleteItemToClients()
 
     kit:getContainer():Remove(kit)
     sendRemoveItemFromContainer(kit:getContainer(), kit)
 
-    local m = register(obj)
+    local m = register(obj, true)          -- a new tower: never adopts an old entry
     if m then
-        buildPad(m)
-        local f = Faction.getPlayerFaction(player)
         m.name = name
         m.owner = player:getUsername()
-        m.faction = f and f:getName() or nil
-        m.on = mastPowered(obj, sq)
+        m.faction = factionNameOf(player)
+        m.cond = 100
+        m.on = (mastPowered(obj, sq, m))
+        buildPad(m)
         ensurePieces(m)
     end
 end
 
 Events.OnClientCommand.Add(onClientCommand)
 
+-- remove a tower and everything of it (admin tools)
+local function removeTower(m)
+    local sq = getCell():getGridSquare(m.x, m.y, m.z)
+    local obj = sq and findMast(sq)
+    removePad(m)
+    removePieces(m)
+    if obj then
+        sq:transmitRemoveItemFromSquare(obj)
+        sq:RemoveTileObject(obj)
+    end
+    if RadioMast.onMastRemoved then RadioMast.onMastRemoved(m) end
+    masts()[key(m.x, m.y, m.z)] = nil
+end
+
+-- Remove tower pieces that no live tower owns: leftovers of towers from older versions of the
+-- mod, or of towers that were destroyed while their squares were not loaded. Looks only at the
+-- loaded squares around the player. A piece is any object whose sprite is one of this mod's.
+local function sweepStray(player, radius)
+    local keep = {}
+    for _, m in pairs(masts()) do
+        if not m.gone then
+            for _, spr in ipairs(RadioMast.SPRITE_LIST) do keep[key(m.x, m.y, m.z) .. spr] = true end
+            for _, p in ipairs(RadioMast.PIECES) do keep[key(m.x + p[1], m.y + p[2], m.z + p[3]) .. p[4]] = true end
+        end
+    end
+    local px, py = math.floor(player:getX()), math.floor(player:getY())
+    local removed = 0
+    for x = px - radius, px + radius do
+        for y = py - radius, py + radius do
+            for z = 0, 6 do
+                local sq = getCell():getGridSquare(x, y, z)
+                if sq then
+                    local objs = sq:getObjects()
+                    for i = objs:size() - 1, 0, -1 do
+                        local o = objs:get(i)
+                        local spr = o:getSprite()
+                        local name = spr and spr:getName()
+                        if name and string.match(name, "^radiomast_01_%d+$") and name ~= RadioMast.PAD_SPRITE
+                           and not keep[key(x, y, z) .. name] then
+                            sq:transmitRemoveItemFromSquare(o)
+                            sq:RemoveTileObject(o)
+                            removed = removed + 1
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return removed
+end
+
 -- shared with the messaging code
-RadioMast.Core = { masts = masts, key = key, findMast = findMast, mastPowered = mastPowered, setAlert = setAlert }
+RadioMast.Core = {
+    masts = masts, key = key, now = now, findMast = findMast, mastPowered = mastPowered,
+    setAlert = setAlert, onlinePlayers = onlinePlayers, nearTower = nearTower,
+    factionNameOf = factionNameOf, removeTower = removeTower, sweepStray = sweepStray,
+}

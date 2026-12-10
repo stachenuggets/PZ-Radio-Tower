@@ -1,0 +1,21 @@
+{
+    "Sandbox_RadioMast": "Funkturm",
+    "Sandbox_RadioMast_Radius": "Verstärkungsradius",
+    "Sandbox_RadioMast_Radius_tooltip": "Funkgeräte in diesem Umkreis (in Feldern) eines Turms mit Strom erhalten die erhöhte Reichweite.",
+    "Sandbox_RadioMast_BoostRange": "Erhöhte Reichweite",
+    "Sandbox_RadioMast_BoostRange_tooltip": "Sendereichweite für Funkgeräte nahe einem Turm mit Strom. Die Karte ist etwa 20000 Felder breit.",
+    "Sandbox_RadioMast_RequirePower": "Türme brauchen Strom",
+    "Sandbox_RadioMast_RequirePower_tooltip": "Aus: Türme funktionieren immer. An: Sie brauchen Netzstrom (vor dem Ausfall), einen Generator oder Live Wire.",
+    "Sandbox_RadioMast_Watts": "Leistungsaufnahme (W)",
+    "Sandbox_RadioMast_Watts_tooltip": "Leistung, die ein laufender Turm aus einem Live-Wire-Netz zieht.",
+    "Sandbox_RadioMast_WearDays": "Tage bis zur Abnutzung",
+    "Sandbox_RadioMast_WearDays_tooltip": "Spieltage, die ein laufender Turm hält, bevor er repariert werden muss. 0 = nutzt sich nie ab.",
+    "Sandbox_RadioMast_AttractRadius": "Lärmradius",
+    "Sandbox_RadioMast_AttractRadius_tooltip": "Wie weit Zombies einen laufenden Turm hören. 0 = lautlos.",
+    "Sandbox_RadioMast_NetworkFrequency": "Netzwerkfrequenz",
+    "Sandbox_RadioMast_NetworkFrequency_tooltip": "Funkgeräte auf dieser Frequenz nahe einem Turm mit Strom hören Nachrichten des allgemeinen Kanals.",
+    "Sandbox_RadioMast_MaxMessages": "Nachrichten pro Turm",
+    "Sandbox_RadioMast_MaxMessages_tooltip": "Wie viele Nachrichten jeder Turm speichert. Ältere werden verworfen.",
+    "Sandbox_RadioMast_KitLoot": "Beute-Multiplikator für den Bausatz",
+    "Sandbox_RadioMast_KitLoot_tooltip": "Wie oft der Funkturm-Bausatz als Beute gefunden wird (Amateurfunk-Läden, Armee-Elektroniklager, Funkfabriken, Kontrollräume). 1 = Standard, 0 = nie, nur herstellbar. Gilt für noch nicht geplünderte Behälter."
+}

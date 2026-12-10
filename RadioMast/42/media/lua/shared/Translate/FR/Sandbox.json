@@ -1,0 +1,21 @@
+{
+    "Sandbox_RadioMast": "Tour radio",
+    "Sandbox_RadioMast_Radius": "Rayon d'amplification",
+    "Sandbox_RadioMast_Radius_tooltip": "Les radios à cette distance (en cases) d'une tour alimentée reçoivent la portée amplifiée.",
+    "Sandbox_RadioMast_BoostRange": "Portée amplifiée",
+    "Sandbox_RadioMast_BoostRange_tooltip": "Portée d'émission donnée aux radios près d'une tour alimentée. La carte fait environ 20000 cases de large.",
+    "Sandbox_RadioMast_RequirePower": "Les tours ont besoin de courant",
+    "Sandbox_RadioMast_RequirePower_tooltip": "Désactivé : les tours fonctionnent toujours. Activé : elles ont besoin du réseau (avant la coupure), d'un générateur ou de Live Wire.",
+    "Sandbox_RadioMast_Watts": "Consommation (W)",
+    "Sandbox_RadioMast_Watts_tooltip": "Puissance qu'une tour en marche tire d'un réseau Live Wire.",
+    "Sandbox_RadioMast_WearDays": "Jours avant usure",
+    "Sandbox_RadioMast_WearDays_tooltip": "Jours de jeu qu'une tour en marche dure avant d'avoir besoin de réparations. 0 = ne s'use jamais.",
+    "Sandbox_RadioMast_AttractRadius": "Rayon de bruit",
+    "Sandbox_RadioMast_AttractRadius_tooltip": "À quelle distance les zombies entendent une tour en marche. 0 = silencieuse.",
+    "Sandbox_RadioMast_NetworkFrequency": "Fréquence du réseau",
+    "Sandbox_RadioMast_NetworkFrequency_tooltip": "Les radios réglées sur cette fréquence, près d'une tour alimentée, entendent les messages du canal général.",
+    "Sandbox_RadioMast_MaxMessages": "Messages par tour",
+    "Sandbox_RadioMast_MaxMessages_tooltip": "Combien de messages chaque tour conserve. Les plus anciens sont supprimés.",
+    "Sandbox_RadioMast_KitLoot": "Multiplicateur de butin du kit",
+    "Sandbox_RadioMast_KitLoot_tooltip": "À quelle fréquence le kit de tour radio se trouve en butin (magasins de radio amateur, stocks d'électronique de l'armée, usines de radios, salles de contrôle). 1 = normal, 0 = jamais, uniquement fabriqué. S'applique aux conteneurs pas encore fouillés."
+}

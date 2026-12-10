@@ -1,0 +1,21 @@
+{
+    "Sandbox_RadioMast": "Torre de radio",
+    "Sandbox_RadioMast_Radius": "Radio de refuerzo",
+    "Sandbox_RadioMast_Radius_tooltip": "Las radios a esta distancia (en casillas) de una torre con energía reciben el alcance reforzado.",
+    "Sandbox_RadioMast_BoostRange": "Alcance reforzado",
+    "Sandbox_RadioMast_BoostRange_tooltip": "Alcance de transmisión que reciben las radios cerca de una torre con energía. El mapa mide unas 20000 casillas.",
+    "Sandbox_RadioMast_RequirePower": "Las torres necesitan energía",
+    "Sandbox_RadioMast_RequirePower_tooltip": "Desactivado: las torres siempre funcionan. Activado: necesitan red eléctrica (antes del corte), un generador o Live Wire.",
+    "Sandbox_RadioMast_Watts": "Consumo (W)",
+    "Sandbox_RadioMast_Watts_tooltip": "Energía que consume una torre en marcha de una red Live Wire.",
+    "Sandbox_RadioMast_WearDays": "Días hasta el desgaste",
+    "Sandbox_RadioMast_WearDays_tooltip": "Días de juego que dura una torre en marcha antes de necesitar reparación. 0 = no se desgasta.",
+    "Sandbox_RadioMast_AttractRadius": "Radio de ruido",
+    "Sandbox_RadioMast_AttractRadius_tooltip": "A qué distancia oyen los zombis una torre en marcha. 0 = silenciosa.",
+    "Sandbox_RadioMast_NetworkFrequency": "Frecuencia de la red",
+    "Sandbox_RadioMast_NetworkFrequency_tooltip": "Las radios sintonizadas en esta frecuencia, cerca de una torre con energía, oyen los mensajes del canal general.",
+    "Sandbox_RadioMast_MaxMessages": "Mensajes por torre",
+    "Sandbox_RadioMast_MaxMessages_tooltip": "Cuántos mensajes guarda cada torre. Los más antiguos se descartan.",
+    "Sandbox_RadioMast_KitLoot": "Multiplicador de botín del kit",
+    "Sandbox_RadioMast_KitLoot_tooltip": "Con qué frecuencia se encuentra el kit de torre de radio como botín (tiendas de radioaficionados, almacenes de electrónica del ejército, fábricas de radios, salas de control). 1 = normal, 0 = nunca, solo se fabrica. Se aplica a contenedores aún sin saquear."
+}
