@@ -89,6 +89,44 @@ local function removePieces(m)
     end
 end
 
+-- ---------- concrete pad ----------
+-- The pad is real floor (floors draw before everything, so they can't paint over a character
+-- the way an object sprite would). Each floor it replaces is remembered in the mast's saved
+-- entry and put back when the mast goes.
+
+local function setFloor(sq, name)
+    sq:addFloor(name)
+    sq:RecalcAllWithNeighbours(true)
+    local f = sq:getFloor()
+    if f then f:transmitCompleteItemToClients() end
+end
+
+local function buildPad(m)
+    m.pad = m.pad or {}
+    for dx = RadioMast.FOOTPRINT_FROM, RadioMast.FOOTPRINT_TO do
+        for dy = RadioMast.FOOTPRINT_FROM, RadioMast.FOOTPRINT_TO do
+            local x, y = m.x + dx, m.y + dy
+            local sq = getCell():getGridSquare(x, y, m.z)
+            local floor = sq and sq:getFloor()
+            local spr = floor and floor:getSprite()
+            if spr and not sq:getRoom() and spr:getName() ~= RadioMast.PAD_SPRITE then
+                m.pad[#m.pad + 1] = { x = x, y = y, o = spr:getName() }
+                setFloor(sq, RadioMast.PAD_SPRITE)
+            end
+        end
+    end
+end
+
+local function removePad(m)
+    for _, p in ipairs(m.pad or {}) do
+        local sq = getCell():getGridSquare(p.x, p.y, m.z)
+        local floor = sq and sq:getFloor()
+        local spr = floor and floor:getSprite()
+        if spr and spr:getName() == RadioMast.PAD_SPRITE then setFloor(sq, p.o) end
+    end
+    m.pad = nil
+end
+
 -- is the whole footprint loaded, outdoors and free of buildings?
 local function footprintClear(x, y, z)
     for dx = RadioMast.FOOTPRINT_FROM, RadioMast.FOOTPRINT_TO do
@@ -231,11 +269,13 @@ local function tick()
         if sq then
             local obj = findMast(sq)
             if not obj then
+                removePad(m)
                 removePieces(m)
                 if RadioMast.onMastRemoved then RadioMast.onMastRemoved(m) end
                 list[k] = nil -- mast was destroyed
             else
                 ensurePieces(m)
+                if not m.pad then buildPad(m) end
                 local powered = mastPowered(obj, sq)
                 m.on = powered
                 setAlert(obj, powered and (m.unread or 0) > 0)
@@ -280,6 +320,7 @@ local function onClientCommand(module, command, player, args)
 
     local m = register(obj)
     if m then
+        buildPad(m)
         local f = Faction.getPlayerFaction(player)
         m.name = name
         m.owner = player:getUsername()
