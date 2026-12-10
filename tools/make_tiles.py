@@ -23,7 +23,7 @@ STOREY = 192             # px of height per storey
 STOREYS = 4
 MAST_CELL = (3, 3, 0)    # the square the radio object (cabinet) stands on: front corner of the slab
 SL = 3                   # slab thickness (px): thin, it is only art and a tall edge would overdraw characters' feet
-SOLID_CELLS = [(1, 1, 0), (2, 1, 0), (1, 2, 0), (2, 2, 0)]   # leg footings
+SOLID_CELLS = []   # collision is per whole square: the leg footings are small blocks inside squares in the middle of the pad, so they must not block
 
 # Live Wire look: clean flat faces, pale grey-green metal, thin darker edges, no grain
 STEEL = (178, 186, 184, 255)
