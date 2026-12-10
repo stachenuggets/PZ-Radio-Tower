@@ -1,0 +1,40 @@
+module RadioMast
+{
+    imports { Base }
+
+    item RadioMastKit
+    {
+        DisplayCategory = Communications,
+        ItemType = base:normal,
+        Weight = 25.0,
+        Icon = RadioMastKit,
+        Tooltip = Tooltip_RadioMastKit,
+    }
+
+    /* The built mast as an item: what you get when you pick the mast up. A radio,
+       so the settings of the ham radio inside survive moving the mast. */
+    item RadioMastUnit
+    {
+        DisplayCategory = Communications,
+        ItemType = base:radio,
+        Weight = 40.0,
+        Icon = RadioMastKit,
+        BaseVolumeRange = 10,
+        ConditionMax = 100,
+        DisappearOnUse = false,
+        IsHighTier = false,
+        IsPortable = false,
+        IsTelevision = false,
+        MaxChannel = 500000,
+        MicRange = 5,
+        MinChannel = 10000,
+        Tags = base:usesbattery,
+        Tooltip = Tooltip_item_Radio,
+        TransmitRange = 7500,
+        TwoWay = true,
+        UseDelta = 0.01,
+        UseWhileEquipped = false,
+        UsesBattery = true,
+        WorldObjectSprite = radiomast_01_0,
+    }
+}

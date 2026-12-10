@@ -1,0 +1,30 @@
+module RadioMast
+{
+    imports { Base }
+
+    craftRecipe CraftRadioMastKit
+    {
+        timedAction = DismantleElectrical,
+        time = 400,
+        SkillRequired = Electricity:4,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:25,
+        inputs
+        {
+            item 8 [Base.MetalPipe] flags[NoBrokenItems],
+            item 4 [Base.SheetMetal],
+            item 10 [Base.ScrapMetal],
+            item 6 [Base.ElectricWire] flags[NoBrokenItems],
+            item 2 [Base.ElectronicsScrap] flags[NoBrokenItems],
+            item 1 [Base.RadioReceiver] flags[NoBrokenItems],
+            item 1 [Base.RadioTransmitter] flags[NoBrokenItems],
+            item 1 tags[base:screwdriver] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:wrench] mode:keep,
+        }
+        outputs
+        {
+            item 1 RadioMast.RadioMastKit,
+        }
+    }
+}

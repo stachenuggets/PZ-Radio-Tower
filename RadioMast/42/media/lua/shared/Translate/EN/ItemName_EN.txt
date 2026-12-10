@@ -1,0 +1,4 @@
+ItemName_EN = {
+    ItemName_RadioMast.RadioMastKit = "Radio Mast Kit",
+    ItemName_RadioMast.RadioMastUnit = "Radio Mast",
+}

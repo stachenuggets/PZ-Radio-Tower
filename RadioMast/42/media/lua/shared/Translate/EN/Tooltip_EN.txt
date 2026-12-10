@@ -1,0 +1,3 @@
+Tooltip_EN = {
+    Tooltip_RadioMastKit = "Place outdoors to build a radio mast. Radios near a mast get greatly extended range.",
+}
