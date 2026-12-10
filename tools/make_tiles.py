@@ -271,7 +271,9 @@ def build():
     ents.append(("%s_%d" % (SHEET, ALERT), ax, ay, W, H, 0, 0, W, H))
     fx, fy = (FLOOR % cols) * W, (FLOOR // cols) * H
     atlas.paste(floor_tile(), (fx, fy))
-    ents.append(("%s_%d" % (SHEET, FLOOR), fx, fy, 128, 64, 0, 0, 128, 64))
+    # floors are stored like every sprite: in a 128x256 frame with the diamond at the bottom,
+    # i.e. trimmed rect 128x64 offset (0, 192) inside an original frame of 128x256 (as vanilla)
+    ents.append(("%s_%d" % (SHEET, FLOOR), fx, fy, 128, 64, 0, 192, 128, 256))
     buf = io.BytesIO()
     atlas.save(buf, "PNG")
     pack = write_pack(1, [dict(name=SHEET + "0", flag=1, ents=ents, png=buf.getvalue())])
