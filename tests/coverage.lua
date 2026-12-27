@@ -146,7 +146,7 @@ Events.LoadGridsquare.fire(left)
 tick()
 assert(a.on and placed.range==21000,"a reloaded tower resumes coverage")
 options.WearDays=1
-a.cond=.001
+a.parts.transmitter=.001
 tick()
 assert(a.cond==0 and not a.on and placed.range==7500,"broken tower must stop relaying on the wear tick")
 right.powered=true

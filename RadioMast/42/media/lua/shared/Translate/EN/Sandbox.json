@@ -19,5 +19,13 @@
     "Sandbox_RadioMast_MaxMessages": "Messages per tower",
     "Sandbox_RadioMast_MaxMessages_tooltip": "How many messages each tower keeps. Older ones are dropped.",
     "Sandbox_RadioMast_KitLoot": "Kit loot multiplier",
-    "Sandbox_RadioMast_KitLoot_tooltip": "How often the Radio Tower Kit is found as loot (ham radio shops, army electronics storage, radio factories, control rooms). 1 = default, 0 = never found, only crafted. Applies to containers not yet looted."
+    "Sandbox_RadioMast_KitLoot_tooltip": "How often the Radio Tower Kit is found as loot (ham radio shops, army electronics storage, radio factories, control rooms). 1 = default, 0 = never found, only crafted. Applies to containers not yet looted.",
+    "Sandbox_RadioMast_TransmitWatts": "Transmit draw (W)",
+    "Sandbox_RadioMast_BackupWh": "Battery capacity (Wh)",
+    "Sandbox_RadioMast_ChargeWatts": "Charging power (W)",
+    "Sandbox_RadioMast_SendCooldown": "Seconds between messages",
+    "Sandbox_RadioMast_SOSCooldown": "Seconds between SOS calls",
+    "Sandbox_RadioMast_FactionFrequency": "Default faction frequency (kHz)",
+    "Sandbox_RadioMast_AllowGuestSend": "Allow visitors to transmit",
+    "Sandbox_RadioMast_MaxSchedules": "Scheduled broadcasts per tower"
 }

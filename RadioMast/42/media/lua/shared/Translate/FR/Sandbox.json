@@ -19,5 +19,13 @@
     "Sandbox_RadioMast_MaxMessages": "Messages par tour",
     "Sandbox_RadioMast_MaxMessages_tooltip": "Combien de messages chaque tour conserve. Les plus anciens sont supprimés.",
     "Sandbox_RadioMast_KitLoot": "Multiplicateur de butin du kit",
-    "Sandbox_RadioMast_KitLoot_tooltip": "À quelle fréquence le kit de tour radio se trouve en butin (magasins de radio amateur, stocks d'électronique de l'armée, usines de radios, salles de contrôle). 1 = normal, 0 = jamais, uniquement fabriqué. S'applique aux conteneurs pas encore fouillés."
+    "Sandbox_RadioMast_KitLoot_tooltip": "À quelle fréquence le kit de tour radio se trouve en butin (magasins de radio amateur, stocks d'électronique de l'armée, usines de radios, salles de contrôle). 1 = normal, 0 = jamais, uniquement fabriqué. S'applique aux conteneurs pas encore fouillés.",
+    "Sandbox_RadioMast_TransmitWatts": "Puissance en émission (W)",
+    "Sandbox_RadioMast_BackupWh": "Capacité de batterie (Wh)",
+    "Sandbox_RadioMast_ChargeWatts": "Puissance de charge (W)",
+    "Sandbox_RadioMast_SendCooldown": "Secondes entre messages",
+    "Sandbox_RadioMast_SOSCooldown": "Secondes entre SOS",
+    "Sandbox_RadioMast_FactionFrequency": "Fréquence de faction (kHz)",
+    "Sandbox_RadioMast_AllowGuestSend": "Autoriser les visiteurs à émettre",
+    "Sandbox_RadioMast_MaxSchedules": "Émissions programmées par tour"
 }

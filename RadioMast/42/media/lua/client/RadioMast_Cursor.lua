@@ -1,15 +1,17 @@
 require "RadioMast_Site"
+require "RadioMast_Styles"
 Events.OnGameStart.Add(function()
 
 ISRadioTowerCursor = ISBuildingObject:derive("ISRadioTowerCursor")
 
-function ISRadioTowerCursor:new(player, name)
+function ISRadioTowerCursor:new(player, name, style)
     local o = setmetatable({}, self)
     self.__index = self
     o:init()
     o.character=player
     o.player=player:getPlayerNum()
     o.name=name
+    o.style=style or "civilian"
     o.noNeedHammer=true
     o.skipBuildAction=true
     o.ghosts={}
@@ -31,7 +33,7 @@ function ISRadioTowerCursor:create(x,y,z,north,sprite)
     local square=getCell():getGridSquare(x,y,z)
     if not self:isValid(square) then return end
     getCell():setDrag(nil,self.player)
-    ISTimedActionQueue.add(ISPlaceRadioMast:new(self.character,square,self.name))
+    ISTimedActionQueue.add(ISPlaceRadioMast:new(self.character,square,self.name,self.style))
 end
 
 function ISRadioTowerCursor:paint(name,x,y,z,valid,alpha)
@@ -55,7 +57,7 @@ function ISRadioTowerCursor:render(x,y,z,square)
         end
     end
     for _,p in ipairs(RadioMast.PIECES) do
-        self:paint(p[4],x+p[1],y+p[2],z+p[3],valid,.62)
+        self:paint(RadioMast.pieceSprite(p[4],self.style,100),x+p[1],y+p[2],z+p[3],valid,.62)
     end
     self:paint(RadioMast.MAST_SPRITE,x,y,z,valid,.88)
 end

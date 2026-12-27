@@ -3,5 +3,6 @@
     "ContextMenu_RadioMast_Build": "Funkturm bauen",
     "ContextMenu_RadioMast_Messages": "Turm-Nachrichten",
     "ContextMenu_RadioMast_Repair": "Funkturm reparieren",
-    "ContextMenu_RadioMast_Admin": "Funkturm-Verwaltung"
+    "ContextMenu_RadioMast_Admin": "Funkturm-Verwaltung",
+    "ContextMenu_RadioMast_Service": "Turmdiagnose"
 }

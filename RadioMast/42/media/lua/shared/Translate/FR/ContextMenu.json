@@ -3,5 +3,6 @@
     "ContextMenu_RadioMast_Build": "Construire une tour radio",
     "ContextMenu_RadioMast_Messages": "Messages de la tour",
     "ContextMenu_RadioMast_Repair": "Réparer la tour radio",
-    "ContextMenu_RadioMast_Admin": "Administrer les tours radio"
+    "ContextMenu_RadioMast_Admin": "Administrer les tours radio",
+    "ContextMenu_RadioMast_Service": "Diagnostic du relais"
 }

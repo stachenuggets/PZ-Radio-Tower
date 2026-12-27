@@ -1,8 +1,8 @@
 require "RadioMast_Weather"
 require "RadioCom/ISRadioAction"
 
-local function frequencyMHz()
-    local text = string.format("%.3f", RadioMast.opt("NetworkFrequency") / 1000)
+local function frequencyMHz(freq)
+    local text = string.format("%.3f", (freq or RadioMast.opt("NetworkFrequency")) / 1000)
     return (text:gsub("0+$", ""):gsub("%.$", ""))
 end
 
@@ -11,12 +11,12 @@ local function device(item)
     if dd and dd:getIsTwoWay() and not dd:getIsTelevision() then return dd end
 end
 
-function RadioMast.tuneRadio(player, item)
+function RadioMast.tuneRadio(player, item, channel)
     local dd = device(item)
     if not dd or not player:getInventory():containsRecursive(item) then return false end
-    local freq = RadioMast.opt("NetworkFrequency")
+    local freq = channel or RadioMast.opt("NetworkFrequency")
     if freq < dd:getMinChannelRange() or freq > dd:getMaxChannelRange() then
-        player:Say(getText("IGUI_RadioMast_TuneRange", frequencyMHz()))
+        player:Say(getText("IGUI_RadioMast_TuneRange", frequencyMHz(freq)))
         return false
     end
     -- Use the same timed actions as the vanilla device window. They handle
@@ -32,6 +32,27 @@ function RadioMast.tuneRadio(player, item)
         ISTimedActionQueue.add(ISRadioAction:new("SetChannel", player, item, freq))
     end
     return true
+end
+
+local function findReceiver(inv,freq)
+    local list=inv:getItems()
+    for i=0,list:size()-1 do
+        local it=list:get(i)
+        if instanceof(it,"InventoryContainer") then
+            local found=findReceiver(it:getInventory(),freq)
+            if found then return found end
+        else
+            local dd=device(it)
+            if dd and dd:getPower()>0 and freq>=dd:getMinChannelRange() and freq<=dd:getMaxChannelRange() then return it end
+        end
+    end
+end
+
+function RadioMast.tuneFaction(player,freq)
+    local item=type(freq)=="number" and findReceiver(player:getInventory(),freq)
+    if item then return RadioMast.tuneRadio(player,item,freq) end
+    player:Say(getText("IGUI_RadioMast_NeedReceiver"))
+    return false
 end
 
 Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context, items)
@@ -60,11 +81,13 @@ local function playLocal(dd, sound)
     end
 end
 
-function RadioMast.receiveBroadcast(player, storm)
-    local dd = RadioMast.radioReceiver(player:getInventory(), RadioMast.opt("NetworkFrequency"))
+function RadioMast.receiveBroadcast(player, storm, freq, quality)
+    local dd = RadioMast.radioReceiver(player:getInventory(), freq or RadioMast.opt("NetworkFrequency"))
     if not dd then return false end
     -- A disabled sound device must never suppress the live message.
-    pcall(playLocal, dd, storm and "RadioStatic" or "RadioZap")
-    if storm then player:setHaloNote(getText("IGUI_RadioMast_Interference"), 235, 185, 92, 220) end
+    local weak=quality and quality<35
+    pcall(playLocal, dd, (storm or weak) and "RadioStatic" or "RadioZap")
+    if storm then player:setHaloNote(getText("IGUI_RadioMast_Interference"), 235, 185, 92, 220)
+    elseif weak then player:setHaloNote(getText("IGUI_RadioMast_WeakSignal",quality),235,185,92,180) end
     return true
 end

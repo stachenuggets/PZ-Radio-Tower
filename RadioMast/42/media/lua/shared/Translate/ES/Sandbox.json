@@ -19,5 +19,13 @@
     "Sandbox_RadioMast_MaxMessages": "Mensajes por torre",
     "Sandbox_RadioMast_MaxMessages_tooltip": "Cuántos mensajes guarda cada torre. Los más antiguos se descartan.",
     "Sandbox_RadioMast_KitLoot": "Multiplicador de botín del kit",
-    "Sandbox_RadioMast_KitLoot_tooltip": "Con qué frecuencia se encuentra el kit de torre de radio como botín (tiendas de radioaficionados, almacenes de electrónica del ejército, fábricas de radios, salas de control). 1 = normal, 0 = nunca, solo se fabrica. Se aplica a contenedores aún sin saquear."
+    "Sandbox_RadioMast_KitLoot_tooltip": "Con qué frecuencia se encuentra el kit de torre de radio como botín (tiendas de radioaficionados, almacenes de electrónica del ejército, fábricas de radios, salas de control). 1 = normal, 0 = nunca, solo se fabrica. Se aplica a contenedores aún sin saquear.",
+    "Sandbox_RadioMast_TransmitWatts": "Consumo al transmitir (W)",
+    "Sandbox_RadioMast_BackupWh": "Capacidad de batería (Wh)",
+    "Sandbox_RadioMast_ChargeWatts": "Potencia de carga (W)",
+    "Sandbox_RadioMast_SendCooldown": "Segundos entre mensajes",
+    "Sandbox_RadioMast_SOSCooldown": "Segundos entre avisos SOS",
+    "Sandbox_RadioMast_FactionFrequency": "Frecuencia de facción (kHz)",
+    "Sandbox_RadioMast_AllowGuestSend": "Permitir enviar a visitantes",
+    "Sandbox_RadioMast_MaxSchedules": "Programaciones por torre"
 }

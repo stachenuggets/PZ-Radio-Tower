@@ -1,112 +1,112 @@
-# Radio Tower
+# Radio Tower · Build 42
 
-A **Project Zomboid Build 42** mod. Build a powered radio tower that extends radio range across the whole map, so factions in different corners of a server can talk to each other, and let towers store messages for one another.
+Build a four-storey relay in Project Zomboid. Use the cabinet to leave mail at another station, send an SOS, or organize a faction radio net. Mail waits for the receiving station to come back online.
 
-![Radio Tower](docs/preview.png)
+**Expansion branch.** This build has offline tests and Blender previews. It still needs a live Build 42 session and dedicated-server testing. Back up your save before trying the expansion. Use a single copy of the `RadioMast` mod ID and the same files on the server and clients.
 
-## Features
+![Three finishes and the five wear stages, assembled from the sprite pack](docs/tower_styles.png)
 
-- **Buildable radio tower.** A four-storey lattice mast rises from a 4 × 4 concrete pad. Click the front cabinet to use the radio. The beacon flashes on powered towers from 19:00 to 06:00 in game.
-- **Map-wide range.** Two-way radios within 15 tiles of a loaded, powered tower get at least 30,000 tiles of transmit range. This covers radios in bags, placed radios and the tower's own radio. The original range returns when the last tower covering that radio goes offline or falls out of range.
-- **Tower messages.** Leave messages for other towers from a tower's *Tower Messages* window.
-  - Send to one tower, to **every tower of a faction**, or on the **general channel** (all towers).
-  - A tower without power or in an unloaded area queues incoming mail until it is loaded and powered again.
-  - The cabinet screen turns **red** (with a lamp on top) while unread mail waits. Nearby players hear a chime and get a note when mail arrives.
-  - Each tower keeps its newest messages (default 50).
-- **General channel on handheld radios.** Near a powered tower, a two-way radio tuned to the network receives general messages as text with a sound cue. Optional storm interference adds static during storms and blizzards. The text stays readable.
-- **Power rules like vanilla.** Until the world's power shutoff, towers work anywhere outdoors. After it they need a generator or Live Wire.
-- **Upkeep.** The cabinet shows rust below 25% condition. A worn-out tower stops working after 60 in-game days by default. Right-click to repair it with a screwdriver, electronics scrap and electric wire (Electrical level 2). Each repair restores up to 25 percentage points.
-- **Zombie noise.** A running tower makes noise (default radius 20), so bases have a reason to defend theirs.
-- **Moving a tower keeps its mail.** Pick a tower up and place it again and it keeps its name, messages and condition. The next tower placed by the same player or faction claims it, within three in-game days.
-- **Admin window.** Staff get a *Radio Tower Admin* entry: every tower with its owner, faction, power, unread and message counts and condition. Teleport to a tower, delete its mail or remove it.
-- **Server options.** Radius, range, power, upkeep, noise, network frequency and mailbox size are all sandbox options.
-- **Findable as loot.** A ready-made Radio Tower Kit turns up, rarely, in ham radio shops, army electronics storage, radio factories, control rooms, electronics crates and engineers' or electricians' tool shelves. A sandbox multiplier makes it rarer, more common or never found (craft only).
-- **Translated** into English, Spanish, French, German and Brazilian Portuguese.
-- **Live Wire support.** The tower is registered as a Live Wire consumer (250 W) and can be wired to an inverter like Live Wire's own devices.
-- **Moveable.** Pick the tower up, place it again or scrap it with the normal furniture tools.
+## Setting up a station
 
-## Using it
+1. Copy the `RadioMast` directory to `Zomboid/mods` and enable Radio Tower. Live Wire is optional. Load it first if you use it.
+2. Find a kit in electronics, military or ham radio loot, or craft one under Electrical at level 4. Gather 8 metal pipes, 4 sheets of metal, 10 scrap metal, 6 electric wires, 2 electronics scrap, a radio receiver and a radio transmitter. Keep a screwdriver and wrench handy.
+3. Right-click the kit, select **Build Radio Tower**, pick a style and name your station. The cursor needs a clear 4 × 4 outdoor pad within four tiles and three levels of clearance over the central footings. The server rechecks the site before consuming the kit.
+4. Right-click the cabinet or mast to open **Tower Messages**. **Tower diagnostics** works even with a dead transmitter or no power. Staff can open **Radio Tower Admin**.
+5. Right-click a compatible two-way radio to tune to the public network. For the private faction relay, use **Channel and access** on a faction station. The tune button looks for a compatible powered radio, including inside bags.
 
-1. Craft a **Radio Tower Kit** (Electrical category, Electricity 4). It needs 8 metal pipes, 4 sheet metal, 10 scrap metal, 6 electric wire, 2 electronics scrap, a radio receiver and a radio transmitter. A screwdriver and a wrench are used but not consumed.
-2. Right-click the kit, choose **Build Radio Tower** and name the tower. Move the preview to a clear outdoor 4 × 4 site within four tiles. Red squares are blocked. Leave room overhead for the mast.
-3. Power it, then right-click the tower for **Tower Messages** or the radio's **Device Options**.
-4. Right-click a compatible handheld two-way radio and choose **Tune to tower**. It needs power and must support the network frequency (127.5 MHz by default).
+All three designs use the same footprint and facing. The civilian tower carries red and white aviation bands. The military design adds olive panels and a field radio. The survivor design uses salvaged parts and a television aerial. A manager can switch appearance later. The four feet and cabinet block movement. A dropped kit appears as a 3D case.
 
-### Privacy
+## Using the terminal
 
-- Only the faction that built a tower (or its builder if they had no faction) and admins can read, rename or delete its messages. Anyone standing at any powered tower can send to it.
-- Towers are known to other players by **name only**. Locations are never sent to clients (only staff see them, in the admin window), and each tower has a random internal id.
-- The **general channel is public** by design: anyone near a powered tower with a tuned radio hears it. Direct and faction messages are never broadcast.
+![Offline preview of the terminal controls with sample messages](docs/terminal.png)
 
-## Requirements
+Every station gets a stable callsign such as **KNOX-03**. The ordinary directory shows callsign, name, faction and availability. Only staff get a directory with map coordinates.
 
-- Project Zomboid **Build 42**.
-- Live Wire is **optional**. If you use it, load it before this mod (the mod declares `loadModAfter`).
+| Destination | Who gets it |
+|---|---|
+| Direct | One other station's mailbox |
+| Faction | Other stations belonging to the selected faction |
+| Private faction radio | Your faction's other stations and authorized members in coverage on the faction frequency |
+| General | All other stations and two-way radios tuned to the public channel in coverage |
+| Emergency SOS | Public destinations with priority in the inbox and an independent cooldown |
 
-## Configuration
+Private delivery applies to the mod's text relay. Vanilla voice and other radio traffic retain their own behavior. Factions may share a frequency because the server checks faction membership on delivery. Make sure the frequency is in range for your equipment.
 
-All options are in **Sandbox > Radio Tower** (and are server settings in multiplayer):
+- Search by sender, callsign, tower, channel, day or phrase. Use the folder and channel selectors for sent, scheduled, pinned and unread traffic.
+- Opening a message acknowledges it at the cabinet. Other players keep individual unread markers. Pinned messages survive normal mailbox rotation. One slot stays available for new traffic.
+- Favorite destinations appear first. Drafts are stored per character, originating station and destination when you close the composer or change recipients.
+- Sent history tracks delivered, queued and failed copies. An offline or unloaded station receives queued mail when it loads with power. Evicted queued copies count as failed while the corresponding history entry exists.
+- Managers can schedule recurring non-emergency messages at intervals from one hour to a week. A missed schedule runs once on recovery. Removing the creator's authority stops recurring transmissions.
+- Repeating the same text to the same destination within 15 real seconds is blocked. General and emergency messages each have their own cooldown.
 
-| Option | Default | Meaning |
-|---|---|---|
-| Boost radius | `15` | Tiles around a powered tower in which radios are boosted |
-| Boosted range | `30000` | Transmit range given to boosted radios |
-| Towers need power | on | Turn off to make towers work without power |
-| Power draw (W) | `250` | Draw reported to Live Wire |
-| Days until worn out | `60` | In-game days a running tower lasts before it needs repairs (0 = never) |
-| Noise radius | `20` | How far zombies hear a running tower (0 = silent) |
-| Network frequency | `127500` | Radios tuned here hear general-channel messages |
-| Storm interference | off | Adds static to general-channel reception in storms, tropical storms and blizzards |
-| Messages per tower | `50` | Mailbox size |
-| Kit loot multiplier | `1.0` | How often the kit spawns as world loot (0 = never, only crafted). Only affects containers not yet looted |
+## Coverage, power and maintenance
 
-Craft costs are in `RadioMast/42/media/scripts/radiomast_recipes.txt`.
+A loaded, powered station boosts placed and carried two-way radios, including those in nested bags. The strongest signal from the nearby stations wins. Distance, component wear and optional storms affect signal quality. Weak signals add static while text remains readable. Range returns to normal when the last covering tower goes offline or the radio leaves coverage.
 
-## Status and known limits
+![Cabinet gauges, grounding conduit and electrical connections](docs/field_cabinet.png)
 
-- Dedicated-server multiplayer still needs testing. The server controls tower placement, power, range and stored messages.
-- General messages appear as chat-bubble text. The radio plays a sound cue without reading messages aloud.
-- The 4 × 4 structure has one orientation.
-- A tower that vanishes is remembered for three in-game days. If nobody places a matching tower in that time, its mail is lost.
-- The cabinet and four footings block movement. The rest of the pad is walkable.
-- The kit appears as a 3D case when dropped. The built tower uses Blender renders with per-tile depth maps.
+Power comes from the mains until shutoff, then from local electricity, optional Live Wire or an installed backup battery. The beacon flashes from 19:00 to 06:00. Live Wire uses the configured load and adds charging draw while the pack refills. The tower simulates battery charge independently of vanilla generator fuel use.
 
-## Development
+**Tower diagnostics** shows the active power source, load, reserve time, component health and required parts. The weakest of the antenna, transmitter and cabinet determines overall condition. Damage appears at 75%, 50%, 25% and zero. A failed main component stops the relay. Battery condition limits usable capacity.
 
-To test locally, copy the repository's `RadioMast` folder into `Zomboid/mods`. Use one copy of the mod ID at a time. If the Workshop version is also installed, check which copy loads and restart the game after changing the texture pack.
+Technicians need Electrical 2, a working screwdriver, one electric wire and one to three electronics scrap per repair. Electrical skill increases the repair amount and level 6 reduces scrap consumption. Quick repair selects the weakest installed component. The service screen also lets you target one component.
 
-Run the regression tests from the repository root with Lua 5.1 or newer. They simulate the game APIs to check placement, radio coverage, cabinet power and beacon timing.
+| Manager upgrade | Electrical | Materials | Effect |
+|---|---:|---|---|
+| Backup battery | 2 | Standard car battery and 2 electric wires | Keeps the donor's charge percentage. A full 1,200 Wh pack provides about 4.8 hours at 250 W before wear. |
+| Signal amplifier | 4 | Radio transmitter and 3 electronics scrap | 50% wider radius, 20% more transmit power |
+| Reinforced frame | 2 | 2 sheets of metal and 3 scrap metal | 35% less wear |
+| Power regulator | 3 | 3 electronics scrap and 2 electric wires | 30% less operating power |
+
+## Permissions and saved worlds
+
+A member of the owning faction normally starts as an operator. The builder and faction leader can assign roles. Owners of personal towers can grant access by username. A faction grant requires current membership. Staff can administer towers, but private faction traffic remains restricted to that faction.
+
+| Role | Permissions |
+|---|---|
+| Blocked | No mailbox, transmissions or repairs |
+| Reader | Read incoming and sent mail |
+| Operator | Reader plus sending |
+| Technician | Operator plus pinning, deleting, renaming and repairing |
+| Manager | Technician plus schedules, upgrades, style and faction frequency |
+| Default | Remove the override and use normal access rules |
+
+Staff can inspect station summaries, teleport, wipe mail and remove towers. Bulk removal lists only blank or exactly unnamed stations. Preview and confirm within 60 seconds. If the targets change, preview again. The last 100 administrative actions are retained without message bodies.
+
+Existing station IDs, ownership, original floors and mail stay in place during the schema upgrade. Legacy read messages stay read. Old towers start in civilian trim with their existing condition and no free upgrades. A moved cabinet keeps its registration for three in-game days. A new kit built on its former square gets its own mailbox.
+
+## Sandbox settings
+
+| Setting | Default |
+|---|---|
+| Boost radius / range | 15 tiles / 30,000 tiles |
+| Require power | On |
+| Standby / transmission | 250 W / 400 W |
+| Battery capacity / charging | 1,200 Wh / 150 W |
+| Wear / noise | 60 days at idle / 20 tiles. Set either to 0 to disable it. |
+| Public / default faction frequency | 127500 / 128500 kHz |
+| Storm interference | Off |
+| Normal / SOS cooldown | 3 / 120 real seconds |
+| Guest sending | On for ordinary public access |
+| Schedules per station | 4, or 0 to disable |
+| Messages per folder | 50 |
+| Kit loot multiplier | 1.0, or 0 for crafting only |
+
+English, Spanish, French, German and Brazilian Portuguese strings are included.
+
+## Offline development
+
+Install Python 3.12 and run these commands from the repository root.
 
 ```sh
-lua tests/placement.lua
-lua tests/coverage.lua
-lua tests/beacon.lua
+python -m pip install -r tools/requirements.txt
+python tools/check.py
 ```
 
-The playable files are included. To rebuild from the supplied artwork, install Python 3 and Pillow and run these commands from the repository root. See [the artwork guide](art/README.md) for Blender edits, depth maps and exporting the dropped kit.
+The GitHub workflow runs the same checks on pushes and pull requests. It compiles the Lua, runs the mocked controllers and 500-station simulation, compares translation keys and placeholders, verifies sprite mappings and depth masks, then rebuilds and compares the package in a temporary folder. The simulation measures Lua logic with synthetic world objects. It cannot measure live network latency or rendering performance.
 
-```
-python tools/make_tiles.py   # pack, tile definitions, geometry, Lua layout and structure preview
-python tools/make_art.py     # poster.png, docs/preview.png and inventory icon
-python tools/make_translations.py  # Translate/<LANG>/*.json (EN, ES, FR, DE, PTBR)
-python tools/make_sound.py   # the mail chime, media/sound/RadioMastAlert.wav
-python tools/package.py ../RadioTower-upload
-```
-
-Choose a new directory for the last command. The packager deletes and recreates its destination. It prepares files locally for the Workshop uploader.
-
-```
-RadioMast/            the mod (copy to Zomboid/mods to test)
-  42/media/lua/       client (menu, windows), server (placing, power, range, mail), shared (config, layout, translations)
-  42/media/scripts/   items, craft recipe, sound
-  42/media/sandbox-options.txt   server options
-  common/media/       generated texture pack and tile definition
-art/                  Blender scenes, artwork and the source atlas
-tools/                generators (art, tiles, translations, sound) and packaging
-workshop/             Workshop listing (workshop.txt)
-docs/                 preview images
-```
+See the [Blender guide](art/README.md) to change the tower, hardware layers or kit. Regenerate translated files with `python tools/make_translations.py`. For a local Workshop staging folder, run `python tools/package.py ../RadioTower-upload` with a fresh destination. The packager deletes and recreates the destination directory. This creates the upload files locally. Publication is separate.
 
 ## Credits
 
-Built to work with Live Wire by *batman*. The tower design is inspired by the vanilla Knox County radio tower.
+Built to work with Live Wire by *batman*. The radio tower design draws on the vanilla Knox County radio tower.

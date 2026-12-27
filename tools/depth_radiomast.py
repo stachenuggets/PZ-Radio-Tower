@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 
 from PIL import Image, ImageChops
+from make_styles import PAGE_SIZE, SOURCES, TOTAL, VARIANTS, fitting
 
 SHEET = "radiomast_01"
 CABINETS = (0, 23, 25, 26, 27, 28)
@@ -33,7 +34,7 @@ def write_geometry(out):
         "    {",
         f"        name = {SHEET},",
     ]
-    for index in range(33):
+    for index in range(TOTAL):
         if index == 24:  # diamond floor handled by the game
             continue
         lines += [
@@ -97,19 +98,26 @@ def depth_pixels(atlas, cells, cache):
         value = encode(near, (near - sy) / vertical)
         cabinet[hits] = np.minimum(cabinet[hits], value[hits])
 
-    pos = np.load(cache / "pos.npy", allow_pickle=False)
-    if pos.shape != (1024, 512, 3):
-        raise ValueError("Depth generation requires the 512 x 1024 game camera")
-    # Fill only a narrow fringe at the antialiased edges of beams and wires.
-    for _ in range(2):
-        old = pos.copy()
-        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            rolled = np.roll(old, (dy, dx), axis=(0, 1))
-            fill = ~np.isfinite(pos[:, :, 0]) & np.isfinite(rolled[:, :, 0])
-            pos[fill] = rolled[fill]
+    def positions(name):
+        pos = np.load(cache / name, allow_pickle=False)
+        if pos.shape != (1024, 512, 3):
+            raise ValueError("Depth generation requires the 512 x 1024 game camera")
+        # Fill only a narrow fringe at antialiased edges of beams and wires.
+        for _ in range(2):
+            old = pos.copy()
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                rolled = np.roll(old, (dy, dx), axis=(0, 1))
+                fill = ~np.isfinite(pos[:, :, 0]) & np.isfinite(rolled[:, :, 0])
+                pos[fill] = rolled[fill]
+        return pos
+
+    pos = positions("pos.npy")
+    accessories = {"military": positions("pos_11.npy"), "survivor": positions("pos_12.npy")}
+    with Image.open(cache.parent / "fittings.png") as src:
+        sheet = src.copy()
     alpha = np.array(atlas.getchannel("A"))
-    depth = np.zeros((1280, 1024), dtype=np.uint8)
-    for index in range(33):
+    depth = np.zeros(PAGE_SIZE[::-1], dtype=np.uint8)
+    for index in range(TOTAL):
         if index == 24:
             continue
         oy, ox = (index // 8) * 256, (index % 8) * 128
@@ -118,9 +126,17 @@ def depth_pixels(atlas, cells, cache):
         if index in CABINETS:
             result = cabinet
         else:
-            i, j, k = cells[TIP_SOURCES.get(index, index)]
+            base = SOURCES.get(index, TIP_SOURCES.get(index, index))
+            i, j, k = cells[base]
             left, top = 192 + 64 * (i - j), 576 + 32 * (i + j) - 192 * k
             points = pos[top : top + 256, left : left + 128]
+            if index in SOURCES:
+                style = VARIANTS[index - 33][0]
+                extra = fitting(sheet, style, base)
+                if extra is not None:
+                    hits = accessories[style][top : top + 256, left : left + 128]
+                    visible = (np.asarray(extra.getchannel("A")) > 0) & np.isfinite(hits[:, :, 2])
+                    points = np.where(visible[:, :, None], hits, points)
             # Reproject relative to the tile base using the mesh height on the
             # appropriate storey. A cut edge cannot belong to a higher floor.
             h = np.clip(np.nan_to_num(points[:, :, 2]) - k * vertical, 0, vertical)
@@ -142,7 +158,7 @@ def check_depth(atlas, dest):
     with Image.open(dest) as depth:
         if (
             depth.mode != "P"
-            or depth.size != (1024, 1280)
+            or depth.size != PAGE_SIZE
             or depth.info.get("transparency") != 0
         ):
             raise ValueError("Invalid depth sheet. Re-render the Blender position pass.")
@@ -165,7 +181,7 @@ def build_depth(atlas, cells, media):
         check_depth(atlas, dest)
     else:
         values = depth_pixels(atlas, cells, cache)
-        indexed = Image.frombytes("P", (1024, 1280), values.tobytes())
+        indexed = Image.frombytes("P", PAGE_SIZE, values.tobytes())
         indexed.putpalette([i for i in range(256) for _ in range(3)])
         indexed.save(dest, transparency=0, optimize=True)
     write_geometry(out)

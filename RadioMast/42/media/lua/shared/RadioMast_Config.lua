@@ -27,6 +27,14 @@ local DEFAULTS = {
     NetworkFrequency = 127500, -- radios tuned here hear general-channel messages
     MaxMessages = 50,          -- messages kept per tower
     StormInterference = false,
+    TransmitWatts = 400,
+    BackupWh = 1200,
+    ChargeWatts = 150,
+    SendCooldown = 3,
+    SOSCooldown = 120,
+    FactionFrequency = 128500,
+    AllowGuestSend = true,
+    MaxSchedules = 4,
     KitLoot = 1.0,             -- multiplier on how often the kit spawns as world loot (0 = never)
 }
 

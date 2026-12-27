@@ -1,0 +1,457 @@
+{
+  "ContextMenu_RadioMast_Service": [
+    "Tower diagnostics",
+    "Diagnóstico de la torre",
+    "Diagnostic du relais",
+    "Turmdiagnose",
+    "Diagnóstico da torre"
+  ],
+  "IGUI_RadioMast_Terminal": [
+    "R-42   /   Radio terminal",
+    "R-42   /   Terminal de radio",
+    "R-42   /   Terminal radio",
+    "R-42   /   Funkterminal",
+    "R-42   /   Terminal de rádio"
+  ],
+  "IGUI_RadioMast_ChooseDestination": [
+    "Choose a destination",
+    "Elige un destino",
+    "Choisir un destinataire",
+    "Ziel wählen",
+    "Escolha um destino"
+  ],
+  "IGUI_RadioMast_Chan_private": [
+    "Private faction radio",
+    "Radio privada de facción",
+    "Radio privée de faction",
+    "Privater Fraktionsfunk",
+    "Rádio privado da facção"
+  ],
+  "IGUI_RadioMast_Chan_sos": [
+    "Emergency SOS",
+    "Emergencia SOS",
+    "Urgence SOS",
+    "Notruf SOS",
+    "Emergência SOS"
+  ],
+  "IGUI_RadioMast_Favorite": [
+    "Add favorite",
+    "Añadir favorito",
+    "Ajouter aux favoris",
+    "Als Favorit",
+    "Adicionar favorito"
+  ],
+  "IGUI_RadioMast_Unfavorite": [
+    "Remove favorite",
+    "Quitar favorito",
+    "Retirer des favoris",
+    "Favorit entfernen",
+    "Remover favorito"
+  ],
+  "IGUI_RadioMast_Once": [
+    "Send once",
+    "Enviar una vez",
+    "Envoi unique",
+    "Einmal senden",
+    "Enviar uma vez"
+  ],
+  "IGUI_RadioMast_Every": [
+    "Every %1 h",
+    "Cada %1 h",
+    "Toutes les %1 h",
+    "Alle %1 Std.",
+    "A cada %1 h"
+  ],
+  "IGUI_RadioMast_DraftHint": [
+    "Drafts are saved by destination.",
+    "Se guarda un borrador por destino.",
+    "Un brouillon par destinataire.",
+    "Entwürfe werden je Ziel gespeichert.",
+    "Rascunhos são salvos por destino."
+  ],
+  "IGUI_RadioMast_ClearDraft": [
+    "Discard draft",
+    "Borrar borrador",
+    "Effacer le brouillon",
+    "Entwurf verwerfen",
+    "Descartar rascunho"
+  ],
+  "IGUI_RadioMast_SaveClose": [
+    "Save and close",
+    "Guardar y cerrar",
+    "Enregistrer et fermer",
+    "Speichern und schließen",
+    "Salvar e fechar"
+  ],
+  "IGUI_RadioMast_PublicWarning": [
+    "Public transmission. Every station can receive this message.",
+    "Transmisión pública. Todas las estaciones pueden recibir el mensaje.",
+    "Transmission publique. Toutes les stations peuvent recevoir ce message.",
+    "Öffentliche Sendung. Alle Stationen können sie empfangen.",
+    "Transmissão pública. Todas as estações podem receber a mensagem."
+  ],
+  "IGUI_RadioMast_ConfirmPublic": [
+    "Broadcast this message to all stations?",
+    "¿Transmitir a todas las estaciones?",
+    "Transmettre à toutes les stations ?",
+    "An alle Stationen senden?",
+    "Transmitir para todas as estações?"
+  ],
+  "IGUI_RadioMast_Inbox": [
+    "Inbox",
+    "Entrada",
+    "Réception",
+    "Posteingang",
+    "Entrada"
+  ],
+  "IGUI_RadioMast_Outbox": [
+    "Sent",
+    "Enviados",
+    "Envois",
+    "Gesendet",
+    "Enviadas"
+  ],
+  "IGUI_RadioMast_Schedules": [
+    "Repeating",
+    "Recurrentes",
+    "Récurrents",
+    "Wiederholungen",
+    "Recorrentes"
+  ],
+  "IGUI_RadioMast_Search": [
+    "Find a sender, tower, date or word",
+    "Busca remitente, torre, fecha o palabra",
+    "Expéditeur, relais, date ou mot",
+    "Absender, Turm, Datum oder Text",
+    "Remetente, torre, data ou texto"
+  ],
+  "IGUI_RadioMast_All": [
+    "All messages",
+    "Todos",
+    "Tous les messages",
+    "Alle Nachrichten",
+    "Todas as mensagens"
+  ],
+  "IGUI_RadioMast_Unread": [
+    "Unread",
+    "Sin leer",
+    "Non lus",
+    "Ungelesen",
+    "Não lidas"
+  ],
+  "IGUI_RadioMast_Pinned": [
+    "Pinned",
+    "Fijados",
+    "Épinglés",
+    "Angeheftet",
+    "Fixadas"
+  ],
+  "IGUI_RadioMast_Direct": [
+    "Direct",
+    "Directo",
+    "Direct",
+    "Direkt",
+    "Direto"
+  ],
+  "IGUI_RadioMast_Pin": [
+    "Pin",
+    "Fijar",
+    "Épingler",
+    "Anheften",
+    "Fixar"
+  ],
+  "IGUI_RadioMast_Unpin": [
+    "Unpin",
+    "Desfijar",
+    "Détacher",
+    "Lösen",
+    "Desafixar"
+  ],
+  "IGUI_RadioMast_Access": [
+    "Channel and access",
+    "Canal y acceso",
+    "Canal et accès",
+    "Kanal und Zugriff",
+    "Canal e acesso"
+  ],
+  "IGUI_RadioMast_StopSchedule": [
+    "Stop repeating",
+    "Dejar de repetir",
+    "Arrêter la répétition",
+    "Wiederholung beenden",
+    "Parar repetição"
+  ],
+  "IGUI_RadioMast_Delivery": [
+    "Delivered %1   /   Queued %2   /   Failed %3",
+    "Entregados %1   /   En cola %2   /   Fallidos %3",
+    "Livrés %1   /   En attente %2   /   Échecs %3",
+    "Zugestellt %1   /   Wartend %2   /   Fehler %3",
+    "Entregues %1   /   Na fila %2   /   Falhas %3"
+  ],
+  "IGUI_RadioMast_Next": [
+    "Next transmission %1",
+    "Próxima transmisión %1",
+    "Prochain envoi %1",
+    "Nächste Sendung %1",
+    "Próxima transmissão %1"
+  ],
+  "IGUI_RadioMast_ConfirmStop": [
+    "Cancel future transmissions of this message?",
+    "¿Cancelar las próximas transmisiones del mensaje?",
+    "Annuler les prochains envois de ce message ?",
+    "Künftige Sendungen dieser Nachricht abbrechen?",
+    "Cancelar transmissões futuras desta mensagem?"
+  ],
+  "IGUI_RadioMast_ConfirmDelete": [
+    "Delete this message for everyone at this station?",
+    "¿Borrar este mensaje para todos en la estación?",
+    "Supprimer ce message pour toute la station ?",
+    "Nachricht für die ganze Station löschen?",
+    "Excluir a mensagem para toda a estação?"
+  ],
+  "IGUI_RadioMast_LiveOnly": [
+    "Broadcast sent to live radio. No other tower to store it.",
+    "Emitido por radio. No hay otra torre para guardarlo.",
+    "Message diffusé. Aucun autre relais pour le stocker.",
+    "Gesendet. Kein anderer Turm zum Speichern.",
+    "Transmitido. Não há outra torre para armazenar."
+  ],
+  "IGUI_RadioMast_Scheduled": [
+    "Transmission scheduled every %1 h.",
+    "Transmisión programada cada %1 h.",
+    "Envoi prévu toutes les %1 h.",
+    "Sendung alle %1 Std. geplant.",
+    "Transmissão agendada a cada %1 h."
+  ],
+  "IGUI_RadioMast_PrivateKHz": [
+    "Faction channel (kHz)",
+    "Canal de facción (kHz)",
+    "Canal de faction (kHz)",
+    "Fraktionskanal (kHz)",
+    "Canal da facção (kHz)"
+  ],
+  "IGUI_RadioMast_Apply": [
+    "Apply",
+    "Aplicar",
+    "Appliquer",
+    "Übernehmen",
+    "Aplicar"
+  ],
+  "IGUI_RadioMast_Tune": [
+    "Tune radio",
+    "Sintonizar radio",
+    "Régler la radio",
+    "Funk abstimmen",
+    "Sintonizar rádio"
+  ],
+  "IGUI_RadioMast_NoFaction": [
+    "No private channel available here.",
+    "No hay canal privado aquí.",
+    "Aucun canal privé disponible ici.",
+    "Kein privater Kanal verfügbar.",
+    "Nenhum canal privado disponível aqui."
+  ],
+  "IGUI_RadioMast_Roles": [
+    "Station permissions   /   Select a member or enter a username.",
+    "Permisos de estación   /   Selecciona un miembro o escribe su usuario.",
+    "Accès à la station   /   Sélectionnez un membre ou saisissez son nom.",
+    "Stationsrechte   /   Mitglied wählen oder Namen eingeben.",
+    "Permissões   /   Selecione um membro ou digite o nome."
+  ],
+  "IGUI_RadioMast_Username": [
+    "Enter username",
+    "Escribe un usuario",
+    "Nom d'utilisateur",
+    "Benutzername",
+    "Nome de usuário"
+  ],
+  "IGUI_RadioMast_NoGrant": [
+    "The builder, faction leader or staff can change access.",
+    "El constructor, líder o administrador puede cambiar el acceso.",
+    "Le constructeur, chef ou administrateur peut changer les accès.",
+    "Erbauer, Anführer oder Admin können Rechte ändern.",
+    "O construtor, líder ou administrador pode mudar o acesso."
+  ],
+  "IGUI_RadioMast_Rank_default": [
+    "Default",
+    "Predeterminado",
+    "Par défaut",
+    "Standard",
+    "Padrão"
+  ],
+  "IGUI_RadioMast_Rank_reader": [
+    "Reader",
+    "Lector",
+    "Lecteur",
+    "Leser",
+    "Leitor"
+  ],
+  "IGUI_RadioMast_Rank_operator": [
+    "Operator",
+    "Operador",
+    "Opérateur",
+    "Funker",
+    "Operador"
+  ],
+  "IGUI_RadioMast_Rank_editor": [
+    "Technician",
+    "Técnico",
+    "Technicien",
+    "Techniker",
+    "Técnico"
+  ],
+  "IGUI_RadioMast_Rank_manager": [
+    "Manager",
+    "Responsable",
+    "Responsable",
+    "Verwalter",
+    "Gerente"
+  ],
+  "IGUI_RadioMast_Rank_blocked": [
+    "Blocked",
+    "Bloqueado",
+    "Bloqué",
+    "Gesperrt",
+    "Bloqueado"
+  ],
+  "IGUI_RadioMast_Rights_default": [
+    "Remove this override and restore normal access.",
+    "Restablecer el acceso habitual.",
+    "Rétablir les droits habituels.",
+    "Sonderrechte löschen und Standardzugriff wiederherstellen.",
+    "Restaurar o acesso normal."
+  ],
+  "IGUI_RadioMast_Rights_reader": [
+    "Read incoming and sent messages.",
+    "Leer mensajes recibidos y enviados.",
+    "Lire les messages reçus et envoyés.",
+    "Empfangene und gesendete Nachrichten lesen.",
+    "Ler mensagens recebidas e enviadas."
+  ],
+  "IGUI_RadioMast_Rights_operator": [
+    "Read and send messages.",
+    "Leer y enviar mensajes.",
+    "Lire et envoyer des messages.",
+    "Nachrichten lesen und senden.",
+    "Ler e enviar mensagens."
+  ],
+  "IGUI_RadioMast_Rights_editor": [
+    "Operate, pin, delete, rename and repair.",
+    "Operar, fijar, borrar, renombrar y reparar.",
+    "Émettre, épingler, supprimer, renommer et réparer.",
+    "Funken, anheften, löschen, umbenennen und reparieren.",
+    "Operar, fixar, excluir, renomear e reparar."
+  ],
+  "IGUI_RadioMast_Rights_manager": [
+    "Technician plus schedules, channels and upgrades.",
+    "Técnico más horarios, canales y mejoras.",
+    "Technicien avec accès aux envois programmés, canaux et modules.",
+    "Techniker mit Zeitplänen, Kanälen und Modulen.",
+    "Técnico com agendamentos, canais e melhorias."
+  ],
+  "IGUI_RadioMast_Rights_blocked": [
+    "Deny message access and servicing.",
+    "Denegar acceso a mensajes y mantenimiento.",
+    "Interdire la messagerie et la maintenance.",
+    "Nachrichten und Wartung sperren.",
+    "Bloquear mensagens e manutenção."
+  ],
+  "IGUI_RadioMast_ConfirmRole": [
+    "Change access for %1 to %2?",
+    "¿Cambiar el permiso de %1 a %2?",
+    "Attribuer le rôle %2 à %1 ?",
+    "Zugriff für %1 auf %2 ändern?",
+    "Mudar o acesso de %1 para %2?"
+  ],
+  "IGUI_RadioMast_Diagnostics": [
+    "R-42   /   Diagnostics",
+    "R-42   /   Diagnóstico",
+    "R-42   /   Diagnostic",
+    "R-42   /   Diagnose",
+    "R-42   /   Diagnóstico"
+  ],
+  "IGUI_RadioMast_Fit": [
+    "Install",
+    "Instalar",
+    "Installer",
+    "Einbauen",
+    "Instalar"
+  ],
+  "IGUI_RadioMast_Fix": [
+    "Repair",
+    "Reparar",
+    "Réparer",
+    "Reparieren",
+    "Reparar"
+  ],
+  "IGUI_RadioMast_Installed": [
+    "Installed",
+    "Instalado",
+    "Installé",
+    "Eingebaut",
+    "Instalado"
+  ],
+  "IGUI_RadioMast_NotInstalled": [
+    "Not installed",
+    "Sin instalar",
+    "Non installé",
+    "Nicht eingebaut",
+    "Não instalado"
+  ],
+  "IGUI_RadioMast_Full": [
+    "No repair needed",
+    "Sin daños",
+    "Aucune réparation",
+    "Intakt",
+    "Sem danos"
+  ],
+  "IGUI_RadioMast_Reserve": [
+    "Battery %1%   /   %2 h",
+    "Batería %1%   /   %2 h",
+    "Batterie %1%   /   %2 h",
+    "Akku %1%   /   %2 Std.",
+    "Bateria %1%   /   %2 h"
+  ],
+  "IGUI_RadioMast_Restyle": [
+    "Apply finish",
+    "Aplicar acabado",
+    "Appliquer le style",
+    "Stil anwenden",
+    "Aplicar estilo"
+  ],
+  "IGUI_RadioMast_Preview": [
+    "Removal preview",
+    "Vista previa",
+    "Aperçu du retrait",
+    "Löschvorschau",
+    "Prévia da remoção"
+  ],
+  "IGUI_RadioMast_Audit": [
+    "Staff activity   /   Latest first",
+    "Actividad del equipo   /   Reciente primero",
+    "Activité des admins   /   Plus récent en haut",
+    "Verwaltungsprotokoll   /   Neueste zuerst",
+    "Atividade da equipe   /   Mais recentes primeiro"
+  ],
+  "IGUI_RadioMast_PickTower": [
+    "Select a tower first.",
+    "Selecciona una torre.",
+    "Choisissez un relais.",
+    "Turm auswählen.",
+    "Selecione uma torre."
+  ],
+  "IGUI_RadioMast_ConfirmWipe": [
+    "Delete all mail at %1?",
+    "¿Borrar todo el correo de %1?",
+    "Effacer tous les messages de %1 ?",
+    "Alle Nachrichten von %1 löschen?",
+    "Excluir todas as mensagens de %1?"
+  ],
+  "IGUI_RadioMast_ConfirmSweep": [
+    "Remove nearby pieces without a tower?",
+    "¿Quitar las piezas sueltas cercanas?",
+    "Retirer les pièces sans relais proches ?",
+    "Lose Teile in der Nähe entfernen?",
+    "Remover peças soltas próximas?"
+  ]
+}

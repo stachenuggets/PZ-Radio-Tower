@@ -151,7 +151,29 @@ def restore_hidden_braces(layers, structure, owners):
         print(f"Restored {used.sum()} occluded pixels for floor {k + 1}.")
 
 
+def save_fittings():
+    """Bake three separated east-face attachments per alternate finish."""
+    sheet = Image.new("RGBA", (384, 512))
+    for row, style in enumerate(("military", "survivor")):
+        hardware = rendered(load(style))
+        remaining = hardware.copy()
+        for col, (index, low, high) in enumerate(((4, 720, 928), (13, 520, 720), (17, 288, 520))):
+            x, y = offset(CELLS[index])
+            if not y <= low < high <= y + 256:
+                raise ValueError("Invalid hardware cut")
+            region = x, low, x + 128, high
+            image = hardware.crop(region)
+            if not image.getbbox():
+                raise ValueError(f"Missing {style} hardware on sprite {index}")
+            sheet.paste(image, (128 * col, 256 * row + low - y))
+            remaining.paste((0, 0, 0, 0), region)
+        if remaining.getbbox():
+            raise ValueError(f"Hardware spills outside the east sprites: {remaining.getbbox()}")
+    sheet.save(ART / "fittings.png", optimize=True)
+
+
 def build():
+    save_fittings()
     y, x = np.mgrid[0:1024, 0:512]
     floor, shade = floor_and_shade(y, x)
     structure = load("structure")
@@ -216,7 +238,15 @@ def build():
     art.resize(
         (round(art.width * 1400 / art.height), 1400), Image.Resampling.LANCZOS
     ).save(ART / "Tower.png", optimize=True)
-    print("Wrote 25 sprites in art/radiomast_01.png and a portrait in art/Tower.png")
+    # Keep the close-up as a documentation render without Blender path stamps.
+    with Image.open(CACHE / "close.png") as detail:
+        close = Image.new("RGB", detail.size, "#233034")
+        close.paste(detail, (0, 0), detail.getchannel("A"))
+        (ROOT / "docs").mkdir(exist_ok=True)
+        close.resize((720, 720), Image.Resampling.LANCZOS).save(
+            ROOT / "docs" / "field_cabinet.png", optimize=True
+        )
+    print("Wrote the base atlas, optional fittings, portrait and cabinet detail")
 
 
 if __name__ == "__main__":

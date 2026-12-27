@@ -304,6 +304,7 @@ def build():
     ents.append(("%s_%d" % (SHEET, FLOOR), fx, fy, 128, 64, 0, 192, 128, 256))
     if not legacy:
         from make_states import extend_atlas
+        from make_styles import SOURCES
         atlas, ents = extend_atlas(atlas, ents)
         rows = (len(ents) + cols - 1) // cols
     buf = io.BytesIO()
@@ -332,6 +333,8 @@ def build():
             tile_list[n] = footing_props
         for n in (*range(11, 23), 29, 30, 31, 32):
             tile_list[n] = [("BlocksPlacement", "")]
+        for sprite, base in SOURCES.items():
+            tile_list[sprite] = tile_list[base]
     tdef = write_tiles(1, [dict(name=SHEET, img=SHEET + ".png", cols=cols, rows=rows, one=1, tiles=tile_list)])
 
     root = os.path.join(os.path.dirname(__file__), "..")
@@ -374,7 +377,11 @@ def build():
         oy = (i + j) * 32 - STOREY * k + STOREY * STOREYS
         prev.alpha_composite(frames[c], (ox, oy))
     os.makedirs(os.path.join(root, "docs"), exist_ok=True)
-    prev.save(os.path.join(root, "docs", "structure_preview.png"))
+    # The opaque slab reaches the original lower edge. Balance the space
+    # above and below the full-height tower in the inspection preview.
+    preview = Image.new("RGBA", (pw, ph - 200), (74, 86, 70, 255))
+    preview.paste(prev.crop((0, 264, pw, ph)))
+    preview.save(os.path.join(root, "docs", "structure_preview.png"))
     print("ok: %d sprites, %d bytes pack, %d bytes tiles" % (len(ents), len(pack), len(tdef)))
 
 

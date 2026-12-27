@@ -1,465 +1,385 @@
-require "ISUI/ISCollapsableWindow"
-require "ISUI/ISButton"
-require "ISUI/ISComboBox"
-require "ISUI/ISTextEntryBox"
-require "ISUI/ISScrollingListBox"
-require "ISUI/ISTextBox"
-require "ISUI/ISModalDialog"
-require "ISUI/ISLabel"
 require "RadioMast_Config"
+require "RadioMast_Styles"
 require "RadioMast_Tuning"
+require "RadioMast_Terminal"
+require "RadioMast_Console"
 
--- Tower windows: the inbox (read, reply, delete, rename), the compose window, and the admin
--- window. All data comes from the server (RadioMast_Mail.lua); nothing is trusted from here.
--- Every string goes through getText, so the mod is translated (Translate/<LANG>/*.json).
+local UI = RadioMastUI
+local Shell = UI.Shell
+local T, request, say = UI.tr, UI.request, UI.say
 
-RadioMastUI = RadioMastUI or {}
-
-local T = getText
-
-local function say(text)
-    local p = getPlayer()
-    if p then p:Say(text) end
+local function channel(msg)
+    if msg.chan and msg.chan~="" then return T("Chan_"..msg.chan) end
+    return T("Direct")
 end
 
-local function when(hours)
-    local day = math.floor(hours / 24) + 1
-    local h = math.floor(hours % 24)
-    local m = math.floor((hours * 60) % 60)
-    return T("IGUI_RadioMast_DayTime", day, string.format("%02d", h), string.format("%02d", m))
+-- Each destination has its own draft. The first option is deliberately blank.
+local Compose=Shell:derive("RMCompose")
+
+function UI.openCompose(d,to)
+    if UI.compose then UI.compose:close() end
+    local box=Compose:new("compose",T("NewMessage"),660,421,d)
+    box.prefs=UI.preferences(getPlayer())
+    box.to=to or (box.prefs.last or {})[d.key] or ""
+    box:show()
 end
 
-local function tagged(name, faction)
-    return name .. (faction ~= "" and ("  [" .. faction .. "]") or "")
-end
-
-local function isStaff()
-    if getDebug() then return true end
-    local lvl = getAccessLevel and getAccessLevel()
-    return lvl ~= nil and lvl ~= "" and string.lower(lvl) ~= "none"
-end
-
--- ---------------------------------------------------------------- compose
-
-RMCompose = ISCollapsableWindow:derive("RMCompose")
-
-function RMCompose:new(x, y, data, toKey)
-    local o = ISCollapsableWindow.new(self, x, y, 440, 300)
-    o.title = T("IGUI_RadioMast_NewMessage")
-    o.resizable = false
-    o.data = data
-    o.toKey = toKey
-    return o
-end
-
-function RMCompose:createChildren()
+function Compose:createChildren()
     ISCollapsableWindow.createChildren(self)
-    local top = self:titleBarHeight() + 8
-
-    self.toLabel = ISLabel:new(10, top + 4, 20, T("IGUI_RadioMast_To"), 1, 1, 1, 1, UIFont.Small, true)
-    self.toLabel:initialise()
-    self:addChild(self.toLabel)
-
-    self.combo = ISComboBox:new(50, top, 380, 24, nil, nil)
-    self.combo:initialise()
-    self:addChild(self.combo)
-
-    local others, factions, seen = {}, {}, {}
-    for _, m in ipairs(self.data.masts) do
-        if m.key ~= self.data.key then others[#others + 1] = m end
-        if m.faction ~= "" and not seen[m.faction] then
-            seen[m.faction] = true
-            factions[#factions + 1] = m.faction
-        end
-    end
-    if #others > 0 then
-        self.combo:addOptionWithData(T("IGUI_RadioMast_ToAll"), "*")
-        table.sort(factions)
-        for _, f in ipairs(factions) do
-            self.combo:addOptionWithData(T("IGUI_RadioMast_ToFaction", f), "f:" .. f)
-        end
-    end
-    for _, m in ipairs(others) do
-        local label = tagged(m.name, m.faction)
-        if not m.on then label = label .. " " .. T("IGUI_RadioMast_Offline") end
-        self.combo:addOptionWithData(label, m.key)
-    end
-    if self.toKey then self.combo:setSelectedData(self.toKey) end
-
-    self.text = ISTextEntryBox:new("", 10, top + 36, 420, 150)
-    self.text:initialise()
-    self.text:instantiate()
-    self.text:setMultipleLine(true)
+    local d=self.data
+    local top=self:face(UI.station(d.name,d.callsign,d.faction),"TX   /   "..T("NewMessage"))
+    self.combo=self:menu(14,top,456,Compose.switch)
+    self.favorite=self:key(478,top,168,T("Favorite"),Compose.toggleFavorite)
+    self:destinations()
+    self.text=self:entry(14,top+42,632,167,"",true)
     self.text:setMaxLines(12)
-    self:addChild(self.text)
-
-    self.send = ISButton:new(10, top + 196, 100, 26, T("IGUI_RadioMast_Send"), self, RMCompose.onSend)
-    self.send:initialise()
-    self:addChild(self.send)
-    self.cancel = ISButton:new(120, top + 196, 100, 26, T("IGUI_RadioMast_Cancel"), self, RMCompose.close)
-    self.cancel:initialise()
-    self:addChild(self.cancel)
-end
-
-function RMCompose:onSend()
-    local to = self.combo:getSelectedData()
-    if not to then say(T("IGUI_RadioMast_NoOther")) return end
-    local body = self.text:getText()
-    if not body or body:match("^%s*$") then say(T("IGUI_RadioMast_WriteFirst")) return end
-    sendClientCommand(getPlayer(), "RadioMast", "send", { from = self.data.key, to = to, text = body })
-end
-
-function RMCompose:close()
-    self:setVisible(false)
-    self:removeFromUIManager()
-    if RadioMastUI.compose == self then RadioMastUI.compose = nil end
-end
-
--- ---------------------------------------------------------------- inbox
-
-RMInbox = ISCollapsableWindow:derive("RMInbox")
-
-function RMInbox:new(x, y, data)
-    local o = ISCollapsableWindow.new(self, x, y, 520, 460)
-    o.title = tagged(data.name, data.faction)
-    o.resizable = false
-    o.data = data
-    return o
-end
-
-function RMInbox:createChildren()
-    ISCollapsableWindow.createChildren(self)
-    local top = self:titleBarHeight() + 8
-    local d = self.data
-
-    if d.wears then
-        local worn = d.cond < 25
-        self.condLabel = ISLabel:new(10, top, 20, T("IGUI_RadioMast_Condition", d.cond .. "%"),
-            worn and 1 or 0.8, worn and 0.4 or 0.9, worn and 0.35 or 0.8, 1, UIFont.Small, true)
-        self.condLabel:initialise()
-        self:addChild(self.condLabel)
-        top = top + 22
-    end
-
-    if not d.canRead then
-        self.note = ISLabel:new(10, top, 20, T("IGUI_RadioMast_Private"), 1, 1, 1, 1, UIFont.Small, true)
-        self.note:initialise()
-        self:addChild(self.note)
-    else
-        self.list = ISScrollingListBox:new(10, top, 500, 170)
-        self.list:initialise()
-        self.list:instantiate()
-        self.list.itemheight = 22
-        self.list.font = UIFont.Small
-        self.list.drawBorder = true
-        self.list.target = self
-        self.list.onmousedown = RMInbox.onPick
-        self:addChild(self.list)
-        for i = #d.messages, 1, -1 do                        -- newest first
-            local m = d.messages[i]
-            local chan = m.chan ~= "" and ("(" .. T("IGUI_RadioMast_Chan_" .. m.chan) .. ") ") or ""
-            self.list:addItem((m.new and "* " or "") .. when(m.d or m.t) .. "   " .. chan .. tagged(m.from, m.faction), m)
+    self.text:setMaxTextLength(500)
+    self.repeatMenu=self:menu(14,top+221,238)
+    self.repeatMenu:addOptionWithData(T("Once"),0)
+    if d.permissions.schedule then
+        for _,interval in ipairs({1,3,6,12,24,48,72,168}) do
+            self.repeatMenu:addOptionWithData(T("Every",interval),interval)
         end
-
-        self.body = ISTextEntryBox:new("", 10, top + 180, 500, 160)
-        self.body:initialise()
-        self.body:instantiate()
-        self.body:setMultipleLine(true)
-        self.body:setEditable(false)
-        self:addChild(self.body)
-        if #d.messages == 0 then self.body:setText(T("IGUI_RadioMast_NoMessages")) end
     end
+    self:label(266,top+221,380,T("DraftHint"))
+    self.warning=self:label(14,top+261,630,"",true)
+    self:key(14,top+301,180,T("Send"),Compose.send,"go")
+    self:key(202,top+301,214,T("ClearDraft"),Compose.clearDraft,"danger")
+    self:key(426,top+301,220,T("SaveClose"),Compose.close)
+    self:load()
+end
 
-    local y = top + 350
-    local function btn(x, w, title, fn)
-        local b = ISButton:new(x, y, w, 26, title, self, fn)
-        b:initialise()
-        self:addChild(b)
-        return b
+function Compose:destinations()
+    self.combo:clear()
+    self.combo:setSelected(0)
+    for _,entry in ipairs(UI.recipients(self.data,self.prefs.favorites)) do
+        self.combo:addOptionWithData(entry.label,entry.key)
     end
-    btn(10, 110, T("IGUI_RadioMast_NewMessage"), RMInbox.onCompose)
-    if d.canRead then
-        btn(130, 80, T("IGUI_RadioMast_Reply"), RMInbox.onReply)
-        btn(220, 80, T("IGUI_RadioMast_Delete"), RMInbox.onDelete)
-        btn(310, 80, T("IGUI_RadioMast_Rename"), RMInbox.onRename)
-    end
-    btn(430, 80, T("IGUI_RadioMast_Close"), RMInbox.close)
+    self.combo:setSelectedData(self.to)
+    self.to=self.combo:getSelectedData()
 end
 
-function RMInbox:onPick(msg)
-    if not msg then return end
-    self.picked = msg
-    local delayed = msg.d and msg.t and (msg.d - msg.t) > 0.05
-    self.body:setText(msg.text .. "\n\n-- " .. msg.sender .. ", " .. msg.from
-        .. "\n" .. T("IGUI_RadioMast_SentAt", when(msg.t))
-        .. (delayed and ("   " .. T("IGUI_RadioMast_DeliveredAt", when(msg.d))) or ""))
+function Compose:load()
+    local key=self.to
+    local direct=key~="" and key~="*" and key~="private" and key~="sos" and key:sub(1,2)~="f:"
+    self.favorite:setEnable(direct)
+    UI.caption(self.favorite,T(self.prefs.favorites[key] and "Unfavorite" or "Favorite"))
+    self.repeatMenu:setSelected(1)
+    self.repeatMenu:setEnabled(self.data.permissions.schedule and key~="sos" and key~="")
+    self.warning.text=(key=="sos" or key=="*") and T("PublicWarning") or ""
+    self.text:setEditable(key~="")
+    self.text:setText(UI.draft(self.prefs,self.data.key,key))
 end
 
-function RMInbox:onCompose()
-    RadioMastUI.openCompose(self.data, nil)
+function Compose:toggleFavorite()
+    local f=self.prefs.favorites
+    f[self.to]=not f[self.to] or nil
+    self:destinations()
+    UI.caption(self.favorite,T(f[self.to] and "Unfavorite" or "Favorite"))
 end
 
-function RMInbox:onReply()
-    if self.picked then RadioMastUI.openCompose(self.data, self.picked.fromKey) else say(T("IGUI_RadioMast_PickFirst")) end
-end
-
-function RMInbox:onDelete()
-    if not self.picked then say(T("IGUI_RadioMast_PickFirst")) return end
-    sendClientCommand(getPlayer(), "RadioMast", "delete", { key = self.data.key, id = self.picked.id })
-end
-
-function RMInbox:onRename()
-    local modal = ISTextBox:new(self:getX() + 40, self:getY() + 60, 320, 120, T("IGUI_RadioMast_RenamePrompt"),
-        self.data.name, self, RMInbox.onRenameDone)
-    modal:initialise()
-    modal:addToUIManager()
-end
-
-function RMInbox:onRenameDone(button)
-    if button.internal == "OK" then
-        sendClientCommand(getPlayer(), "RadioMast", "rename", { key = self.data.key, name = button.parent.entry:getText() })
+function Compose:save()
+    if self.text and self.to~="" then
+        self.prefs.last=self.prefs.last or {}
+        self.prefs.last[self.data.key]=self.to
+        UI.draft(self.prefs,self.data.key,self.to,self.text:getText())
     end
 end
 
-function RMInbox:close()
-    self:setVisible(false)
-    self:removeFromUIManager()
-    if RadioMastUI.inbox == self then RadioMastUI.inbox = nil end
+function Compose:switch()
+    self:save()
+    self.to=self.combo:getSelectedData()
+    self:load()
 end
 
--- ---------------------------------------------------------------- admin
-
-RMAdmin = ISCollapsableWindow:derive("RMAdmin")
-
-function RMAdmin:new(x, y, towers)
-    local o = ISCollapsableWindow.new(self, x, y, 760, 470)
-    o.title = T("IGUI_RadioMast_AdminTitle")
-    o.resizable = false
-    o.towers = towers
-    return o
+function Compose:clearDraft()
+    self.text:setText("")
+    self:save()
 end
 
-function RMAdmin:createChildren()
+function Compose:send()
+    if self.to=="" then say(T("ChooseDestination")); return end
+    local text=self.text:getText()
+    if text:match("^%s*$") then say(T("WriteFirst")); return end
+    self:save()
+    local hours=self.repeatMenu:getSelectedData()
+    local args={from=self.data.key,to=self.to,text=text,interval=hours>0 and hours or nil}
+    local function transmit()
+        if UI.compose~=self then return end
+        UI.pending=args
+        request("send",args)
+    end
+    if self.to=="*" or self.to=="sos" then UI.confirm(self,T("ConfirmPublic"),transmit)
+    else transmit() end
+end
+
+function Compose:close()
+    self:save()
+    Shell.close(self)
+end
+
+local function sentOK()
+    local tx=UI.pending
+    UI.pending=nil
+    if not tx then return end
+    local box=UI.compose
+    if box and box.data.key==tx.from and box.to==tx.to and box.text:getText()==tx.text then
+        box:clearDraft()
+        box:close()
+    end
+    local p=UI.preferences(getPlayer())
+    if UI.draft(p,tx.from,tx.to)==tx.text then UI.draft(p,tx.from,tx.to,"") end
+end
+
+local Inbox=Shell:derive("RMInbox")
+
+function UI.showInbox(data)
+    local old=UI.inbox
+    local box=Inbox:new("inbox",T("Terminal"),746,data.canRead and 551 or 203,data)
+    if old and old.data.key==data.key then
+        box.folder=old.folder
+        box.query=old.search and old.search:getText() or ""
+        box.mode=old.filter and old.filter:getSelectedData() or "all"
+        box.restore=old.picked and old.picked.id
+    end
+    if UI.compose and (UI.compose.data.key~=data.key or not data.permissions.send) then UI.compose:close() end
+    if UI.settings then UI.settings:close() end
+    box:show()
+end
+
+function Inbox:createChildren()
     ISCollapsableWindow.createChildren(self)
-    local top = self:titleBarHeight() + 8
-    self.list = ISScrollingListBox:new(10, top, 740, 320)
-    self.list:initialise()
-    self.list:instantiate()
-    self.list.itemheight = 22
-    self.list.font = UIFont.Small
-    self.list.drawBorder = true
-    self:addChild(self.list)
-    self:fill(self.towers)
-
-    local y = top + 332
-    local function btn(x, yy, w, title, fn)
-        local b = ISButton:new(x, yy, w, 26, title, self, fn)
-        b:initialise()
-        self:addChild(b)
-    end
-    btn(10, y, 100, T("IGUI_RadioMast_AdminRefresh"), RMAdmin.onRefresh)
-    btn(120, y, 110, T("IGUI_RadioMast_AdminTeleport"), RMAdmin.onTeleport)
-    btn(240, y, 110, T("IGUI_RadioMast_AdminWipe"), RMAdmin.onWipe)
-    btn(360, y, 130, T("IGUI_RadioMast_AdminRemove"), RMAdmin.onRemove)
-    btn(670, y, 80, T("IGUI_RadioMast_Close"), RMAdmin.close)
-    btn(10, y + 34, 180, T("IGUI_RadioMast_AdminPurge"), RMAdmin.onPurge)
-    btn(200, y + 34, 200, T("IGUI_RadioMast_AdminSweep"), RMAdmin.onSweep)
-end
-
-function RMAdmin:fill(towers)
-    self.towers = towers
-    self.list:clear()
-    for _, t in ipairs(towers) do
-        local row = tagged(t.name, t.faction) .. "   (" .. t.x .. ", " .. t.y .. ")   " .. t.owner .. "   "
-            .. T(t.on and "IGUI_RadioMast_AdminOn" or "IGUI_RadioMast_AdminOff") .. "   "
-            .. T("IGUI_RadioMast_AdminStats", t.unread, t.count, t.cond .. "%")
-        if t.gone then row = row .. "   (" .. T("IGUI_RadioMast_AdminGone") .. ")" end
-        self.list:addItem(row, t)
-    end
-end
-
-function RMAdmin:selected()
-    local item = self.list.items[self.list.selected]
-    return item and item.item
-end
-
-function RMAdmin:ask(cmd)
-    local t = self:selected()
-    if t then sendClientCommand(getPlayer(), "RadioMast", cmd, { id = t.id }) end
-end
-
-function RMAdmin:onRefresh() sendClientCommand(getPlayer(), "RadioMast", "admin_list", { refresh = true }) end
-function RMAdmin:onWipe() self:ask("admin_wipe") end
-
-function RMAdmin:onTeleport()
-    local t = self:selected()
-    if not t then return end
-    local x, y, z = t.x + 1, t.y + 1, t.z
-    if isClient() then
-        SendCommandToServer("/teleportto " .. x .. "," .. y .. "," .. z)
+    local d=self.data
+    local rights=d.permissions
+    local y=self:face(UI.station(d.name,d.callsign,d.faction),T("Condition",d.cond.."%"),d.cond)
+    if d.canRead then
+        self.folder=self.folder or "messages"
+        if self.folder=="schedules" and not rights.manage then self.folder="messages" end
+        self.folders=self:menu(14,y,164,Inbox.changeFolder)
+        self.folders:addOptionWithData(T("Inbox"),"messages")
+        self.folders:addOptionWithData(T("Outbox"),"sent")
+        if rights.manage then self.folders:addOptionWithData(T("Schedules"),"schedules") end
+        self.folders:setSelectedData(self.folder)
+        self.search=self:entry(186,y,337,self.lineHeight,self.query or "")
+        self.search:setPlaceholderText(T("Search"))
+        self.search:setClearButton(true)
+        self.filter=self:menu(531,y,201,Inbox.refresh)
+        for _,mode in ipairs({"all","unread","pinned","direct","general","faction","private","sos"}) do
+            local keys={all="All",unread="Unread",pinned="Pinned",direct="Direct"}
+            self.filter:addOptionWithData(T(keys[mode] or "Chan_"..mode),mode)
+        end
+        self.filter:setSelectedData(self.mode or "all")
+        self.listBox=self:list(14,y+41,718,139,Inbox.pick)
+        self.body=self:entry(14,y+188,718,149,"",true,true)
+        self.search.target=self
+        self.search.onTextChangeFunction=Inbox.refresh
+        self.reply=self:key(14,y+345,155,T("Reply"),Inbox.onReply)
+        self.pinControl=self:key(177,y+345,155,T("Pin"),Inbox.onPin)
+        self.delete=self:key(340,y+345,215,T("Delete"),Inbox.onDelete,"danger")
+        self.rename=self:key(563,y+345,169,T("Rename"),Inbox.onRename)
+        self.rename:setEnable(rights.rename==true)
+        self.summary=self:label(14,y+435,710,"")
+        self:refresh()
     else
-        local p = getPlayer()
-        p:setX(x + 0.5); p:setY(y + 0.5); p:setZ(z)
-        p:setLastX(x + 0.5); p:setLastY(y + 0.5)
+        self:label(14,y,717,T("Private"),true)
+        y=y-329
     end
+    self:key(14,y+392,216,T("NewMessage"),Inbox.onCompose,"go"):setEnable(rights.send==true)
+    self:key(238,y+392,213,T("Access"),Inbox.onAccess):setEnable(rights.grant or rights.manage or d.frequency~=nil)
+    self:key(459,y+392,126,T("AdminRefresh"),Inbox.reload)
+    self:key(593,y+392,139,T("Close"),Shell.close)
 end
 
-local function isUnnamed(t)
-    return t.name == nil or t.name == "" or string.sub(t.name, 1, 7) == "Unnamed"
+function Inbox:changeFolder()
+    self.folder=self.folders:getSelectedData()
+    self.filter:setSelected(1)
+    self:refresh()
 end
 
-function RMAdmin:onPurge()
-    local n = 0
-    for _, t in ipairs(self.towers) do if isUnnamed(t) then n = n + 1 end end
-    if n == 0 then say(T("IGUI_RadioMast_AdminNothingToPurge")) return end
-    local modal = ISModalDialog:new(getCore():getScreenWidth() / 2 - 175, getCore():getScreenHeight() / 2 - 75, 350, 150,
-        T("IGUI_RadioMast_AdminConfirmPurge", n), true, self, RMAdmin.onPurgeConfirmed, 0)
+function Inbox:summaryLine()
+    local rows=self.data[self.folder] or {}
+    local unread,pinned=0,0
+    for _,m in ipairs(rows) do
+        if m.new then unread=unread+1 end
+        if m.pinned then pinned=pinned+1 end
+    end
+    local parts={#self.listBox.items.." / "..#rows}
+    if self.folder=="messages" then
+        parts[#parts+1]="*  "..T("Unread").."  "..unread
+        parts[#parts+1]="[+]  "..T("Pinned").."  "..pinned
+    end
+    parts[#parts+1]=(RadioMast.opt("NetworkFrequency")/1000).." MHz"
+    self.summary.text=table.concat(parts,"       |       ")
+end
+
+function Inbox:refresh()
+    local list=self.listBox
+    if not list then return end
+    list:clear()
+    list:setYScroll(0)
+    list.selected=-1
+    self.picked=nil
+    self.body:setText(T("NoMessages"))
+    self.reply:setEnable(false)
+    self.pinControl:setEnable(false)
+    self.delete:setEnable(false)
+    UI.caption(self.delete,T(self.folder=="schedules" and "StopSchedule" or "Delete"))
+    local rows=UI.filtered(self.data[self.folder] or {},self.filter:getSelectedData(),self.search:getText())
+    for i,m in ipairs(rows) do
+        local flags=(m.pinned and "[+] " or "")..(m.new and "* " or "")
+        local title=self.folder=="messages" and UI.station(m.from,m.callsign,m.faction) or (m.to or "")
+        local time=m.nextAt or m.d or m.t
+        local line=flags..UI.when(time).."   /   "..channel(m).."   /   "..title.."   /   "..(m.sender or "")
+        list:addItem(line,m)
+        if self.restore and m.id==self.restore then
+            list.selected=i
+            self:pick(m)
+        end
+    end
+    self.restore=nil
+    self:summaryLine()
+    if #rows>0 and not self.picked then self.body:setText(T("PickFirst")) end
+end
+
+function Inbox:pick(m)
+    self.picked=m
+    local d=self.data
+    local incoming=self.folder=="messages"
+    self.reply:setEnable(incoming and d.permissions.send and m.fromKey~=nil)
+    self.pinControl:setEnable(incoming and d.permissions.rename==true)
+    UI.caption(self.pinControl,T(m.pinned and "Unpin" or "Pin"))
+    self.delete:setEnable((incoming and d.permissions.rename==true) or self.folder=="schedules")
+    local details=channel(m).."   /   "..(m.sender or "")
+    if incoming then
+        details=details.."   /   "..UI.station(m.from,m.callsign,m.faction).."\n"..T("SentAt",UI.when(m.t))
+        if m.d and m.d-m.t>.05 then details=details.."   /   "..T("DeliveredAt",UI.when(m.d)) end
+        if m.new then
+            m.new=false
+            local row=self.listBox.items[self.listBox.selected]
+            if row then row.text=row.text:gsub("%* ","",1) end
+            request("read",{key=d.key,id=m.id})
+            self:summaryLine()
+        end
+    elseif self.folder=="sent" then
+        details=details.."   /   "..(m.to or "").."\n"..T("Delivery",m.delivered or 0,m.queued or 0,m.failed or 0)
+    else
+        details=details.."   /   "..(m.to or "").."\n"..T("Every",m.interval).."   /   "..T("Next",UI.when(m.nextAt))
+    end
+    self.body:setText(details.."\n\n"..m.text)
+    self.body:setYScroll(0)
+end
+
+function Inbox:onCompose() UI.openCompose(self.data) end
+function Inbox:onReply()
+    if self.picked then UI.openCompose(self.data,self.picked.fromKey) end
+end
+function Inbox:onPin()
+    if self.picked then request("pin",{key=self.data.key,id=self.picked.id}) end
+end
+function Inbox:onDelete()
+    if not self.picked then return end
+    local stop=self.folder=="schedules"
+    local args={key=self.data.key,id=self.picked.id}
+    UI.confirm(self,T(stop and "ConfirmStop" or "ConfirmDelete"),function()
+        request(stop and "cancel_schedule" or "delete",args)
+    end)
+end
+function Inbox:onRename()
+    local modal=ISTextBox:new(self:getX()+40,self:getY()+60,360,120,T("RenamePrompt"),self.data.name,self,
+        function(w,b)
+            if b.internal=="OK" then request("rename",{key=w.data.key,name=b.parent.entry:getText()}) end
+        end)
     modal:initialise()
     modal:addToUIManager()
 end
-
-function RMAdmin:onPurgeConfirmed(button)
-    if button.internal == "YES" then sendClientCommand(getPlayer(), "RadioMast", "admin_purge", { all = true }) end
+function Inbox:onAccess() UI.settingsWindow(self.data) end
+function Inbox:reload()
+    if UI.position then request("open",{key=UI.position}) end
 end
 
-function RMAdmin:onSweep()
-    sendClientCommand(getPlayer(), "RadioMast", "admin_sweep", { near = true })
-end
-
-function RMAdmin:onRemove()
-    local t = self:selected()
-    if not t then return end
-    local modal = ISModalDialog:new(getCore():getScreenWidth() / 2 - 175, getCore():getScreenHeight() / 2 - 75, 350, 150,
-        T("IGUI_RadioMast_AdminConfirmRemove", t.name), true, self, RMAdmin.onRemoveConfirmed, 0)
-    modal:initialise()
-    modal:addToUIManager()
-    self.pendingRemove = t
-end
-
-function RMAdmin:onRemoveConfirmed(button)
-    if button.internal == "YES" and self.pendingRemove then
-        sendClientCommand(getPlayer(), "RadioMast", "admin_remove", { id = self.pendingRemove.id })
-    end
-    self.pendingRemove = nil
-end
-
-function RMAdmin:close()
-    self:setVisible(false)
-    self:removeFromUIManager()
-    if RadioMastUI.admin == self then RadioMastUI.admin = nil end
-end
-
--- ---------------------------------------------------------------- plumbing
-
-function RadioMastUI.openCompose(data, toKey)
-    if RadioMastUI.compose then RadioMastUI.compose:close() end
-    local w = RMCompose:new(getCore():getScreenWidth() / 2 - 100, getCore():getScreenHeight() / 2 - 120, data, toKey)
-    w:initialise()
-    w:addToUIManager()
-    RadioMastUI.compose = w
-end
-
-function RadioMastUI.showInbox(data)
-    local x, y = getCore():getScreenWidth() / 2 - 260, getCore():getScreenHeight() / 2 - 230
-    if RadioMastUI.inbox then
-        x, y = RadioMastUI.inbox:getX(), RadioMastUI.inbox:getY()
-        RadioMastUI.inbox:close()
-    end
-    local w = RMInbox:new(x, y, data)
-    w:initialise()
-    w:addToUIManager()
-    RadioMastUI.inbox = w
-end
-
-function RadioMastUI.showAdmin(towers)
-    if RadioMastUI.admin then
-        RadioMastUI.admin:fill(towers)
-        return
-    end
-    local w = RMAdmin:new(getCore():getScreenWidth() / 2 - 320, getCore():getScreenHeight() / 2 - 210, towers)
-    w:initialise()
-    w:addToUIManager()
-    RadioMastUI.admin = w
-end
-
--- the chime when mail arrives (defined in media/scripts/radiomast_sounds.txt)
-function RadioMastUI.chime()
-    local p = getPlayer()
+function UI.chime()
+    local p=getPlayer()
     if p then pcall(function() p:getEmitter():playSound("RadioMastAlert") end) end
 end
 
-Events.OnServerCommand.Add(function(module, command, args)
-    if module ~= "RadioMast" then return end
-    if command == "inbox" then
-        RadioMastUI.showInbox(args)
-        if RadioMastUI.compose then RadioMastUI.compose.data = args end
-    elseif command == "sent" then
-        if args.queued and args.queued > 0 then
-            if args.count > 1 then
-                say(T("IGUI_RadioMast_SentQueuedMany", args.count, args.queued))
-            else
-                say(T("IGUI_RadioMast_SentQueued", args.to))
-            end
-        elseif args.count > 1 then
-            say(T("IGUI_RadioMast_SentMany", args.count))
-        else
-            say(T("IGUI_RadioMast_Sent", args.to))
-        end
-        if RadioMastUI.compose then RadioMastUI.compose:close() end
-    elseif command == "alert" then
-        RadioMastUI.chime()
-        local p = getPlayer()
-        if p then pcall(p.setHaloNote, p, T("IGUI_RadioMast_Alert", args.name), 255, 90, 80, 300) end
-    elseif command == "net" then
-        -- general-channel chatter, heard on a radio tuned to the network frequency
-        local p = args.playerNum and getSpecificPlayer(args.playerNum) or getPlayer()
-        if not p or not RadioMast.receiveBroadcast(p, args.storm == true) then return end
-        local line = T("IGUI_RadioMast_NetLine", args.tower, args.who, args.text)
-        if p and not pcall(p.addLineChatElement, p, line, 0.55, 0.85, 1.0) then p:Say(line) end
-    elseif command == "adminlist" then
-        RadioMastUI.showAdmin(args.towers)
-    elseif command == "info" or command == "problem" then
-        say(T(args.k, args.a1, args.a2))
+Events.OnServerCommand.Add(function(module,command,args)
+    if module~="RadioMast" then return end
+    if command=="inbox" then UI.showInbox(args)
+    elseif command=="sent" then
+        sentOK()
+        if args.count==0 then say(T("LiveOnly"))
+        elseif args.queued and args.queued>0 then
+            if args.count>1 then say(T("SentQueuedMany",args.count,args.queued))
+            else say(T("SentQueued",args.to)) end
+        elseif args.count>1 then say(T("SentMany",args.count))
+        else say(T("Sent",args.to)) end
+    elseif command=="scheduled" then
+        sentOK()
+        say(T("Scheduled",args.interval))
+    elseif command=="alert" then
+        UI.chime()
+        local p=getPlayer()
+        if p then p:setHaloNote(T("Alert",args.name),255,90,80,300) end
+    elseif command=="net" then
+        local p=args.playerNum and getSpecificPlayer(args.playerNum) or getPlayer()
+        if not p or not RadioMast.receiveBroadcast(p,args.storm==true,args.frequency,args.quality) then return end
+        local label=(args.sos and "SOS  " or "")..(args.callsign or args.tower).."  /  "..(args.quality or 100).."%"
+        local line=T("NetLine",label,args.who,args.text)
+        local r,g,b=.59,1,.73
+        if args.sos then r,g,b=1,.67,.31 end
+        if not pcall(p.addLineChatElement,p,line,r,g,b) then p:Say(line) end
+    elseif command=="adminlist" or command=="adminpreview" then UI.showAdmin(args)
+    elseif command=="service" then UI.showService(args)
+    elseif command=="info" or command=="problem" then
+        if command=="problem" then UI.pending=nil end
+        say(getText(args.k,args.a1,args.a2))
     end
 end)
 
--- ---------------------------------------------------------------- right-click entries
-
--- sprite of any piece -> where the tower's mast square is relative to it
-local OFFSET = {}
-for _, name in ipairs(RadioMast.SPRITE_LIST) do OFFSET[name] = { 0, 0, 0 } end
-for _, p in ipairs(RadioMast.PIECES) do
-    local offset = { p[1], p[2], p[3] }
-    OFFSET[p[4]] = offset
-    local lit = RadioMast.BEACON_LIT and RadioMast.BEACON_LIT[p[4]]
-    if lit then OFFSET[lit] = offset end
+local function isStaff()
+    local lvl=string.lower(getAccessLevel and getAccessLevel() or "")
+    return lvl=="admin" or lvl=="moderator" or (not isClient() and getDebug())
 end
 
-local function mastKeyOf(obj)
-    local spr = obj:getSprite()
-    local off = spr and OFFSET[spr:getName()]
-    local sq = obj:getSquare()
-    if not off or not sq then return nil end
-    return (sq:getX() - off[1]) .. "," .. (sq:getY() - off[2]) .. "," .. (sq:getZ() - off[3])
+local offsets={}
+for _,name in ipairs(RadioMast.SPRITE_LIST) do offsets[name]={0,0,0} end
+for _,part in ipairs(RadioMast.PIECES) do
+    offsets[part[4]]=part
+    local lit=RadioMast.BEACON_LIT[part[4]]
+    if lit then offsets[lit]=part end
 end
 
-Events.OnFillWorldObjectContextMenu.Add(function(playerNum, context, worldObjects, test)
+function UI.mastKey(obj)
+    local spr,sq=obj:getSprite(),obj:getSquare()
+    if not spr or not sq then return end
+    local name=spr:getName()
+    local off=offsets[name] or offsets[RadioMast.basePiece(name)]
+    if off then
+        return (sq:getX()-off[1])..","..(sq:getY()-off[2])..","..(sq:getZ()-off[3])
+    end
+end
+
+Events.OnFillWorldObjectContextMenu.Add(function(playerNum,context,worldObjects,test)
     if test then return end
-    for _, obj in ipairs(worldObjects) do
-        local key = mastKeyOf(obj)
+    for _,obj in ipairs(worldObjects) do
+        local key=UI.mastKey(obj)
         if key then
-            local player = getSpecificPlayer(playerNum)
-            context:addOption(T("ContextMenu_RadioMast_Messages"), player, function(p)
-                sendClientCommand(p, "RadioMast", "open", { key = key })
+            local player=getSpecificPlayer(playerNum)
+            context:addOption(getText("ContextMenu_RadioMast_Messages"),player,function(p)
+                UI.position=key
+                sendClientCommand(p,"RadioMast","open",{key=key})
             end)
-            if RadioMast.opt("WearDays") > 0 then
-                context:addOption(T("ContextMenu_RadioMast_Repair"), player, function(p)
-                    ISTimedActionQueue.add(ISRepairRadioTower:new(p, key))
+            context:addOption(getText("ContextMenu_RadioMast_Service"),player,function(p)
+                sendClientCommand(p,"RadioMast","service",{key=key})
+            end)
+            if RadioMast.opt("WearDays")>0 then
+                context:addOption(getText("ContextMenu_RadioMast_Repair"),player,function(p)
+                    ISTimedActionQueue.add(ISRepairRadioTower:new(p,key))
                 end)
             end
             if isStaff() then
-                context:addOption(T("ContextMenu_RadioMast_Admin"), player, function(p)
-                    sendClientCommand(p, "RadioMast", "admin_list", { refresh = true })
+                context:addOption(getText("ContextMenu_RadioMast_Admin"),player,function(p)
+                    sendClientCommand(p,"RadioMast","admin_list",{refresh=true})
                 end)
             end
             return

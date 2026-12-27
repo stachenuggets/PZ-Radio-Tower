@@ -19,5 +19,13 @@
     "Sandbox_RadioMast_MaxMessages": "Nachrichten pro Turm",
     "Sandbox_RadioMast_MaxMessages_tooltip": "Wie viele Nachrichten jeder Turm speichert. Ältere werden verworfen.",
     "Sandbox_RadioMast_KitLoot": "Beute-Multiplikator für den Bausatz",
-    "Sandbox_RadioMast_KitLoot_tooltip": "Wie oft der Funkturm-Bausatz als Beute gefunden wird (Amateurfunk-Läden, Armee-Elektroniklager, Funkfabriken, Kontrollräume). 1 = Standard, 0 = nie, nur herstellbar. Gilt für noch nicht geplünderte Behälter."
+    "Sandbox_RadioMast_KitLoot_tooltip": "Wie oft der Funkturm-Bausatz als Beute gefunden wird (Amateurfunk-Läden, Armee-Elektroniklager, Funkfabriken, Kontrollräume). 1 = Standard, 0 = nie, nur herstellbar. Gilt für noch nicht geplünderte Behälter.",
+    "Sandbox_RadioMast_TransmitWatts": "Sendeleistung (W)",
+    "Sandbox_RadioMast_BackupWh": "Akkukapazität (Wh)",
+    "Sandbox_RadioMast_ChargeWatts": "Ladeleistung (W)",
+    "Sandbox_RadioMast_SendCooldown": "Sekunden zwischen Nachrichten",
+    "Sandbox_RadioMast_SOSCooldown": "Sekunden zwischen Notrufen",
+    "Sandbox_RadioMast_FactionFrequency": "Standardfrequenz der Fraktion (kHz)",
+    "Sandbox_RadioMast_AllowGuestSend": "Gäste dürfen senden",
+    "Sandbox_RadioMast_MaxSchedules": "Sendepläne pro Turm"
 }

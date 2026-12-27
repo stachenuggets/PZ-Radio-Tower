@@ -29,6 +29,12 @@ allcols = [
     for i in range(1, 11)
 ]
 base, site, frame, access, radio, head, console, ready, mail, rig = allcols
+fittings = {
+    name: next(c for c in s.collection.children if c.name.startswith(f"{n} "))
+    for n, name in ((11, "military"), (12, "survivor"))
+}
+for c in fittings.values():
+    c.hide_render = c.hide_viewport = True
 basecam = next(
     ob for ob in rig.objects if ob.type == "CAMERA" and ob.name.startswith("01")
 )
@@ -56,11 +62,11 @@ def vis(*cols):
             o.visible_camera = c in cols
 
 
-def bvh_capture():
+def bvh_capture(extra=None):
     graph = bpy.context.evaluated_depsgraph_get()
     vs = []
     fs = []
-    for c in [site, frame, access, radio, head]:
+    for c in ([extra] if extra else [site, frame, access, radio, head]):
         for o in c.objects:
             r = o.evaluated_get(graph)
             me = r.to_mesh()
@@ -82,7 +88,19 @@ def bvh_capture():
             if p:
                 points[y, x, :] = p[:]
     print("Raycast surface pixels", np.isfinite(points[..., 0]).sum(), flush=True)
-    np.save(w / "pos.npy", points)
+    suffix = "" if not extra else "_" + extra.name[:2]
+    np.save(w / ("pos" + suffix + ".npy"), points)
+
+
+def render_fittings():
+    # Only the optional hardware is visible. Keep the truss casting shadows.
+    vis()
+    for name, extra in fittings.items():
+        extra.hide_render = extra.hide_viewport = False
+        bpy.context.view_layer.update()
+        bvh_capture(extra)
+        output(name)
+        extra.hide_render = extra.hide_viewport = True
 
 
 def cutaways():
@@ -121,6 +139,9 @@ def cutaways():
 
 
 if "--portrait-only" not in sys.argv:
+    render_fittings()
+    if "--fittings-only" in sys.argv:
+        sys.exit(0)
     bvh_capture()
     vis(site, frame, access, radio, head)
     output("structure")

@@ -32,7 +32,8 @@ def cabinet(img,offline=False,rust=False,broken=False):
     return im
 
 def extend_atlas(atlas, ents):
-    out=Image.new('RGBA',(1024,2048))
+    from make_styles import PAGE_SIZE, add_styles
+    out=Image.new('RGBA',PAGE_SIZE)
     out.paste(atlas,(0,0))
     def cell(i):
         x,y=i%8*128,i//8*256
@@ -66,4 +67,4 @@ def extend_atlas(atlas, ents):
         x,y=(j%8)*128,(j//8)*256
         out.paste(extra[j],(x,y))
         ents.append(("radiomast_01_"+str(j),x,y,128,256,0,0,128,256))
-    return out,ents
+    return add_styles(out,ents)

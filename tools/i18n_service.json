@@ -1,0 +1,261 @@
+{
+  "IGUI_RadioMast_Part_antenna": [
+    "Antenna",
+    "Antena",
+    "Antenne",
+    "Antenne",
+    "Antena"
+  ],
+  "IGUI_RadioMast_Part_transmitter": [
+    "Transmitter",
+    "Transmisor",
+    "Émetteur",
+    "Sender",
+    "Transmissor"
+  ],
+  "IGUI_RadioMast_Part_cabinet": [
+    "Cabinet",
+    "Armario",
+    "Armoire",
+    "Schaltschrank",
+    "Gabinete"
+  ],
+  "IGUI_RadioMast_Part_battery": [
+    "Backup battery",
+    "Batería auxiliar",
+    "Batterie de secours",
+    "Notstromakku",
+    "Bateria reserva"
+  ],
+  "IGUI_RadioMast_Part_amplifier": [
+    "Signal amplifier",
+    "Amplificador",
+    "Amplificateur",
+    "Verstärker",
+    "Amplificador"
+  ],
+  "IGUI_RadioMast_Part_armor": [
+    "Reinforced frame",
+    "Estructura reforzada",
+    "Châssis renforcé",
+    "Verstärkter Rahmen",
+    "Estrutura reforçada"
+  ],
+  "IGUI_RadioMast_Part_economizer": [
+    "Power regulator",
+    "Regulador de energía",
+    "Régulateur",
+    "Stromregler",
+    "Regulador de energia"
+  ],
+  "IGUI_RadioMast_Style_civilian": [
+    "Civilian",
+    "Civil",
+    "Civil",
+    "Zivil",
+    "Civil"
+  ],
+  "IGUI_RadioMast_Style_military": [
+    "Military",
+    "Militar",
+    "Militaire",
+    "Militär",
+    "Militar"
+  ],
+  "IGUI_RadioMast_Style_survivor": [
+    "Survivor",
+    "Superviviente",
+    "Survivant",
+    "Überlebende",
+    "Sobrevivente"
+  ],
+  "IGUI_RadioMast_Power_broken": [
+    "Fault",
+    "Avería",
+    "Panne",
+    "Defekt",
+    "Defeito"
+  ],
+  "IGUI_RadioMast_Power_outage": [
+    "No power",
+    "Sin energía",
+    "Hors tension",
+    "Kein Strom",
+    "Sem energia"
+  ],
+  "IGUI_RadioMast_Power_battery": [
+    "Battery",
+    "Batería",
+    "Batterie",
+    "Akku",
+    "Bateria"
+  ],
+  "IGUI_RadioMast_Power_line": [
+    "Local supply",
+    "Suministro local",
+    "Source locale",
+    "Lokale Versorgung",
+    "Rede local"
+  ],
+  "IGUI_RadioMast_Power_grid": [
+    "Mains",
+    "Red",
+    "Secteur",
+    "Stromnetz",
+    "Rede elétrica"
+  ],
+  "IGUI_RadioMast_Diag_grid": [
+    "Mains available or power requirement off.",
+    "Red activa o energía opcional.",
+    "Secteur actif ou alimentation facultative.",
+    "Netz aktiv oder Strom optional.",
+    "Rede ativa ou energia opcional."
+  ],
+  "IGUI_RadioMast_Diag_line": [
+    "Running on local power.",
+    "Alimentación local.",
+    "Alimentation locale active.",
+    "Lokale Stromversorgung aktiv.",
+    "Usando energia local."
+  ],
+  "IGUI_RadioMast_Diag_outage": [
+    "Connect a generator or fit a backup battery.",
+    "Conecta un generador o una batería.",
+    "Branchez un groupe ou installez une batterie.",
+    "Generator anschließen oder Akku einbauen.",
+    "Conecte um gerador ou instale uma bateria."
+  ],
+  "IGUI_RadioMast_Diag_empty": [
+    "Battery empty. Restore power to recharge.",
+    "Batería vacía. Restablece la corriente.",
+    "Batterie vide. Rétablissez le courant.",
+    "Akku leer. Strom zum Laden anschließen.",
+    "Bateria vazia. Restaure a energia para carregar."
+  ],
+  "IGUI_RadioMast_Diag_battery": [
+    "Check battery and external supply.",
+    "Revisa batería y suministro externo.",
+    "Vérifiez la batterie et le secteur.",
+    "Akku und Versorgung prüfen.",
+    "Verifique a bateria e a rede externa."
+  ],
+  "IGUI_RadioMast_Diag_transmitter": [
+    "Service transmitter. Check parts below.",
+    "Repara el transmisor. Revisa las piezas.",
+    "Réparez l’émetteur. Vérifiez les pièces.",
+    "Sender warten. Material prüfen.",
+    "Conserte o transmissor. Confira as peças."
+  ],
+  "IGUI_RadioMast_Diag_antenna": [
+    "Service antenna. Check parts below.",
+    "Repara la antena. Revisa las piezas.",
+    "Réparez l’antenne. Vérifiez les pièces.",
+    "Antenne warten. Material prüfen.",
+    "Conserte a antena. Confira as peças."
+  ],
+  "IGUI_RadioMast_Diag_cabinet": [
+    "Service cabinet. Check parts below.",
+    "Repara el armario. Revisa las piezas.",
+    "Réparez l’armoire. Vérifiez les pièces.",
+    "Schaltschrank warten. Material prüfen.",
+    "Conserte o gabinete. Confira as peças."
+  ],
+  "IGUI_RadioMast_ServiceLevel": [
+    "Elec. %1",
+    "Elec. %1",
+    "Élec. %1",
+    "Elektr. %1",
+    "Elétr. %1"
+  ],
+  "IGUI_RadioMast_ServiceMaterials": [
+    "Missing service parts. Check the parts list.",
+    "Faltan piezas. Revisa la lista.",
+    "Pièces manquantes. Vérifiez la liste.",
+    "Teile fehlen. Liste prüfen.",
+    "Faltam peças. Confira a lista."
+  ],
+  "IGUI_RadioMast_ServiceInvalid": [
+    "That service option is unavailable.",
+    "Opción no disponible.",
+    "Opération indisponible.",
+    "Wartungsoption nicht verfügbar.",
+    "Opção indisponível."
+  ],
+  "IGUI_RadioMast_ServiceDone": [
+    "Tower updated.",
+    "Torre actualizada.",
+    "Tour mise à jour.",
+    "Turm aktualisiert.",
+    "Torre atualizada."
+  ],
+  "IGUI_RadioMast_NeedReceiver": [
+    "Carry a powered two-way radio that supports this frequency.",
+    "Necesitas una radio con carga compatible.",
+    "Il faut une radio bidirectionnelle compatible et chargée.",
+    "Passendes Funkgerät mit Strom nötig.",
+    "Tenha um rádio comunicador compatível com carga."
+  ],
+  "IGUI_RadioMast_WeakSignal": [
+    "Weak signal (%1%)",
+    "Señal débil (%1%)",
+    "Signal faible (%1 %)",
+    "Schwaches Signal (%1 %)",
+    "Sinal fraco (%1%)"
+  ],
+  "Sandbox_RadioMast_TransmitWatts": [
+    "Transmit draw (W)",
+    "Consumo al transmitir (W)",
+    "Puissance en émission (W)",
+    "Sendeleistung (W)",
+    "Consumo na transmissão (W)"
+  ],
+  "Sandbox_RadioMast_BackupWh": [
+    "Battery capacity (Wh)",
+    "Capacidad de batería (Wh)",
+    "Capacité de batterie (Wh)",
+    "Akkukapazität (Wh)",
+    "Capacidade da bateria (Wh)"
+  ],
+  "Sandbox_RadioMast_ChargeWatts": [
+    "Charging power (W)",
+    "Potencia de carga (W)",
+    "Puissance de charge (W)",
+    "Ladeleistung (W)",
+    "Potência de carga (W)"
+  ],
+  "Sandbox_RadioMast_SendCooldown": [
+    "Seconds between messages",
+    "Segundos entre mensajes",
+    "Secondes entre messages",
+    "Sekunden zwischen Nachrichten",
+    "Segundos entre mensagens"
+  ],
+  "Sandbox_RadioMast_SOSCooldown": [
+    "Seconds between SOS calls",
+    "Segundos entre avisos SOS",
+    "Secondes entre SOS",
+    "Sekunden zwischen Notrufen",
+    "Segundos entre alertas SOS"
+  ],
+  "Sandbox_RadioMast_FactionFrequency": [
+    "Default faction frequency (kHz)",
+    "Frecuencia de facción (kHz)",
+    "Fréquence de faction (kHz)",
+    "Standardfrequenz der Fraktion (kHz)",
+    "Frequência de facção (kHz)"
+  ],
+  "Sandbox_RadioMast_AllowGuestSend": [
+    "Allow visitors to transmit",
+    "Permitir enviar a visitantes",
+    "Autoriser les visiteurs à émettre",
+    "Gäste dürfen senden",
+    "Permitir que visitantes transmitam"
+  ],
+  "Sandbox_RadioMast_MaxSchedules": [
+    "Scheduled broadcasts per tower",
+    "Programaciones por torre",
+    "Émissions programmées par tour",
+    "Sendepläne pro Turm",
+    "Programações por torre"
+  ]
+}

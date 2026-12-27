@@ -138,6 +138,15 @@ FILES = {"IG_UI.json": UI, "ContextMenu.json": CONTEXT, "ItemName.json": ITEMS, 
 
 
 def main():
+    from pathlib import Path
+    for source in sorted(Path(__file__).parent.glob("i18n_*.json")):
+        for key, values in json.loads(source.read_text(encoding="utf-8-sig")).items():
+            if len(values)!=len(LANGS) or not all(isinstance(v,str) and v.strip() for v in values):
+                raise ValueError("Missing translation for "+key)
+            table = CONTEXT if key.startswith("ContextMenu_") else SANDBOX if key.startswith("Sandbox_") else UI
+            if key in table and list(table[key])!=values:
+                raise ValueError("Conflicting translation for "+key)
+            table[key] = values
     root = os.path.join(os.path.dirname(__file__), "..", "RadioMast", "42", "media", "lua", "shared", "Translate")
     n = 0
     for i, lang in enumerate(LANGS):

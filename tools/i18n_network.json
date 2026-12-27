@@ -1,0 +1,65 @@
+{
+  "IGUI_RadioMast_Problem_Duplicate": [
+    "This transmission was already sent or scheduled.",
+    "Esta transmisión ya se envió o se programó.",
+    "Cette transmission a déjà été envoyée ou programmée.",
+    "Diese Nachricht wurde bereits gesendet oder geplant.",
+    "Esta transmissão já foi enviada ou agendada."
+  ],
+  "IGUI_RadioMast_Problem_Cooldown": [
+    "Wait %1 s before transmitting again.",
+    "Espera %1 s antes de volver a transmitir.",
+    "Attendez %1 s avant de transmettre à nouveau.",
+    "Vor dem nächsten Funkspruch %1 s warten.",
+    "Aguarde %1 s antes de transmitir novamente."
+  ],
+  "IGUI_RadioMast_Problem_LongMessage": [
+    "Limit your message to 500 characters.",
+    "Limita el mensaje a 500 caracteres.",
+    "Limitez le message à 500 caractères.",
+    "Die Nachricht darf höchstens 500 Zeichen enthalten.",
+    "Limite a mensagem a 500 caracteres."
+  ],
+  "IGUI_RadioMast_Problem_Interval": [
+    "Choose a repeat interval of 1–168 hours. SOS calls must be sent manually.",
+    "Elige un intervalo de 1 a 168 horas. Las llamadas SOS se envían manualmente.",
+    "Choisissez un intervalle de 1 à 168 h. Les appels SOS doivent être envoyés manuellement.",
+    "Ein Intervall von 1 bis 168 Stunden wählen. SOS nur manuell senden.",
+    "Escolha um intervalo de 1 a 168 horas. Chamadas SOS só podem ser enviadas manualmente."
+  ],
+  "IGUI_RadioMast_Problem_ScheduleLimit": [
+    "This tower has no free broadcast slots.",
+    "Esta torre no tiene espacios libres para emisiones.",
+    "Tous les créneaux de diffusion de cette tour sont pris.",
+    "Alle Sendeplätze dieses Turms sind belegt.",
+    "Não há horários de transmissão livres nesta torre."
+  ],
+  "IGUI_RadioMast_Problem_PinLimit": [
+    "Unpin a message first. Keep one slot free for incoming mail.",
+    "Desfija un mensaje. Deja un espacio libre para el correo entrante.",
+    "Détachez un message pour laisser une place au courrier entrant.",
+    "Erst eine Nachricht lösen. Ein Platz muss für neue Nachrichten frei bleiben.",
+    "Desafixe uma mensagem. Deixe um espaço livre para novas mensagens."
+  ],
+  "IGUI_RadioMast_Problem_Frequency": [
+    "Choose a frequency between 10 and 500 MHz other than the public channel.",
+    "Elige una frecuencia entre 10 y 500 MHz distinta del canal público.",
+    "Choisissez une fréquence entre 10 et 500 MHz différente du canal public.",
+    "Eine andere Frequenz als den öffentlichen Kanal wählen (10 bis 500 MHz).",
+    "Escolha uma frequência entre 10 e 500 MHz diferente do canal público."
+  ],
+  "IGUI_RadioMast_Problem_Role": [
+    "Check the username and role. The builder keeps control of the tower.",
+    "Revisa el usuario y el rol. El constructor conserva el control de la torre.",
+    "Vérifiez le nom et le rôle. Le constructeur garde le contrôle de la tour.",
+    "Benutzername und Rolle prüfen. Der Erbauer behält die Kontrolle über den Turm.",
+    "Verifique o usuário e a função. Quem construiu a torre mantém o controle."
+  ],
+  "IGUI_RadioMast_Problem_StalePreview": [
+    "The removal list changed or expired. Review it again.",
+    "La lista cambió o caducó. Revísala de nuevo.",
+    "La liste a changé ou expiré. Vérifiez-la à nouveau.",
+    "Die Liste hat sich geändert oder ist abgelaufen. Bitte erneut prüfen.",
+    "A lista mudou ou expirou. Revise-a novamente."
+  ]
+}
