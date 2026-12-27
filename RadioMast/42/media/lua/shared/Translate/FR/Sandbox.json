@@ -1,4 +1,6 @@
 {
+    "Sandbox_RadioMast_StormInterference": "Interférences dues aux tempêtes",
+    "Sandbox_RadioMast_StormInterference_tooltip": "Les tempêtes et les blizzards provoquent un bref grésillement pendant les émissions en direct sur le canal général. Les messages sont toujours conservés.",
     "Sandbox_RadioMast": "Tour radio",
     "Sandbox_RadioMast_Radius": "Rayon d'amplification",
     "Sandbox_RadioMast_Radius_tooltip": "Les radios à cette distance (en cases) d'une tour alimentée reçoivent la portée amplifiée.",

@@ -1,4 +1,8 @@
 {
+    "IGUI_RadioMast_SiteHelp": "Elige una zona despejada de 4 x 4 a cuatro casillas o menos. Las casillas rojas están bloqueadas.",
+    "IGUI_RadioMast_TuneNoPower": "Esta radio necesita energía.",
+    "IGUI_RadioMast_TuneRange": "Esta radio no puede sintonizar %1 MHz.",
+    "IGUI_RadioMast_Interference": "Interferencias por tormenta",
     "IGUI_RadioMast_NamePrompt": "Nombra esta torre de radio:",
     "IGUI_RadioMast_NeedName": "La torre necesita un nombre.",
     "IGUI_RadioMast_NeedSpace": "Necesito un área despejada al aire libre, de cuatro casillas de ancho.",

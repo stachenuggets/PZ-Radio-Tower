@@ -1,0 +1,9 @@
+tileDepthTextureAssignments
+{
+    VERSION = 1,
+    radiomast_01_23 = radiomast_01_0,
+    radiomast_01_25 = radiomast_01_0,
+    radiomast_01_26 = radiomast_01_0,
+    radiomast_01_27 = radiomast_01_0,
+    radiomast_01_28 = radiomast_01_0,
+}

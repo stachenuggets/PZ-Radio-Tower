@@ -1,4 +1,8 @@
 {
+    "IGUI_RadioMast_SiteHelp": "Wähle eine freie Fläche von 4 x 4 Feldern in höchstens vier Feldern Entfernung. Rote Felder sind blockiert.",
+    "IGUI_RadioMast_TuneNoPower": "Dieses Funkgerät braucht Strom.",
+    "IGUI_RadioMast_TuneRange": "Dieses Funkgerät kann %1 MHz nicht empfangen.",
+    "IGUI_RadioMast_Interference": "Funkstörungen durch Unwetter",
     "IGUI_RadioMast_NamePrompt": "Benenne diesen Funkturm:",
     "IGUI_RadioMast_NeedName": "Der Turm braucht einen Namen.",
     "IGUI_RadioMast_NeedSpace": "Ich brauche eine freie Fläche im Freien, vier Felder breit.",

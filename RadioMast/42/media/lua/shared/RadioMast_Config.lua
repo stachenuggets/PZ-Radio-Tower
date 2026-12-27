@@ -3,8 +3,18 @@ RadioMast = RadioMast or {}
 -- RadioMast.MAST_SPRITE, RadioMast.PIECES and the footprint come from the generated layout
 require "RadioMast_Layout"
 
--- the sprites of the mast square (the radio cabinet: normal, and with the red "mail waiting" screen)
-RadioMast.SPRITE_LIST = { RadioMast.MAST_SPRITE, RadioMast.MAST_SPRITE_ALERT }
+-- All radio states keep the same world-object type and logic.
+local prefix = "radiomast_01_"
+RadioMast.OFF = prefix.."25"
+RadioMast.BROKEN = prefix.."26"
+RadioMast.WORN = prefix.."27"
+RadioMast.WORN_ALERT = prefix.."28"
+RadioMast.SPRITE_LIST = { RadioMast.MAST_SPRITE, RadioMast.MAST_SPRITE_ALERT,
+    RadioMast.OFF, RadioMast.BROKEN, RadioMast.WORN, RadioMast.WORN_ALERT }
+RadioMast.BEACON_LIT = {
+    [prefix.."19"] = prefix.."30", [prefix.."20"] = prefix.."31",
+    [prefix.."21"] = prefix.."32", [prefix.."22"] = prefix.."29"
+}
 
 -- Server options (Sandbox > Radio Tower). These are the defaults used when an option is missing.
 local DEFAULTS = {
@@ -16,6 +26,7 @@ local DEFAULTS = {
     WearDays = 60,             -- in-game days of running before a tower is worn out (0 = never)
     NetworkFrequency = 127500, -- radios tuned here hear general-channel messages
     MaxMessages = 50,          -- messages kept per tower
+    StormInterference = false,
     KitLoot = 1.0,             -- multiplier on how often the kit spawns as world loot (0 = never)
 }
 

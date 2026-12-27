@@ -1,4 +1,8 @@
 {
+    "IGUI_RadioMast_SiteHelp": "Escolha uma área livre de 4 x 4 a até quatro quadrados de distância. Os quadrados vermelhos estão bloqueados.",
+    "IGUI_RadioMast_TuneNoPower": "Este rádio precisa de energia.",
+    "IGUI_RadioMast_TuneRange": "Este rádio não consegue sintonizar %1 MHz.",
+    "IGUI_RadioMast_Interference": "Interferência da tempestade",
     "IGUI_RadioMast_NamePrompt": "Dê um nome a esta torre de rádio:",
     "IGUI_RadioMast_NeedName": "A torre precisa de um nome.",
     "IGUI_RadioMast_NeedSpace": "Preciso de uma área livre ao ar livre, com quatro quadrados de largura.",

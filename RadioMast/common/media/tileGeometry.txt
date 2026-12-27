@@ -1,0 +1,492 @@
+tileGeometry
+{
+    VERSION = 2,
+    tileset
+    {
+        name = radiomast_01,
+        tile
+        {
+            xy = 0x0,
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4050x900x-3350,
+                max = 3200x14500x3180,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4520x14100x-4100,
+                max = 3680x15400x3480,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4560x0x-3820,
+                max = 3720x960x3140,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -3220x2150x3010,
+                max = 2280x13200x4050,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 3080x8150x620,
+                max = 4610x12100x2110,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 300x15400x-1630,
+                max = 2060x17600x140,
+            }
+        }
+        tile
+        {
+            xy = 1x0,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 2x0,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 3x0,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 4x0,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 5x0,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 6x0,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 7x0,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 0x1,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 1x1,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 2x1,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 3x1,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 4x1,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 5x1,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 6x1,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 7x1,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 0x2,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 1x2,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 2x2,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 3x2,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 4x2,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 5x2,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 6x2,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 7x2,
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4050x900x-3350,
+                max = 3200x14500x3180,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4520x14100x-4100,
+                max = 3680x15400x3480,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4560x0x-3820,
+                max = 3720x960x3140,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -3220x2150x3010,
+                max = 2280x13200x4050,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 3080x8150x620,
+                max = 4610x12100x2110,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 300x15400x-1630,
+                max = 2060x17600x140,
+            }
+        }
+        tile
+        {
+            xy = 1x3,
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4050x900x-3350,
+                max = 3200x14500x3180,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4520x14100x-4100,
+                max = 3680x15400x3480,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4560x0x-3820,
+                max = 3720x960x3140,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -3220x2150x3010,
+                max = 2280x13200x4050,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 3080x8150x620,
+                max = 4610x12100x2110,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 300x15400x-1630,
+                max = 2060x17600x140,
+            }
+        }
+        tile
+        {
+            xy = 2x3,
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4050x900x-3350,
+                max = 3200x14500x3180,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4520x14100x-4100,
+                max = 3680x15400x3480,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4560x0x-3820,
+                max = 3720x960x3140,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -3220x2150x3010,
+                max = 2280x13200x4050,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 3080x8150x620,
+                max = 4610x12100x2110,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 300x15400x-1630,
+                max = 2060x17600x140,
+            }
+        }
+        tile
+        {
+            xy = 3x3,
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4050x900x-3350,
+                max = 3200x14500x3180,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4520x14100x-4100,
+                max = 3680x15400x3480,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4560x0x-3820,
+                max = 3720x960x3140,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -3220x2150x3010,
+                max = 2280x13200x4050,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 3080x8150x620,
+                max = 4610x12100x2110,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 300x15400x-1630,
+                max = 2060x17600x140,
+            }
+        }
+        tile
+        {
+            xy = 4x3,
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4050x900x-3350,
+                max = 3200x14500x3180,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4520x14100x-4100,
+                max = 3680x15400x3480,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -4560x0x-3820,
+                max = 3720x960x3140,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = -3220x2150x3010,
+                max = 2280x13200x4050,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 3080x8150x620,
+                max = 4610x12100x2110,
+            }
+            box
+            {
+                translate = 0x0x0,
+                rotate = 0x0x0,
+                min = 300x15400x-1630,
+                max = 2060x17600x140,
+            }
+        }
+        tile
+        {
+            xy = 5x3,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 6x3,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 7x3,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+        tile
+        {
+            xy = 0x4,
+            properties
+            {
+                Translucent = true,
+            }
+        }
+    }
+}

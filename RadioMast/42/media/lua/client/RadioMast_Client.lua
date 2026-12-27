@@ -8,20 +8,12 @@ require "RadioMast_Config"
 
 ISPlaceRadioMast = ISBaseTimedAction:derive("ISPlaceRadioMast")
 
-local function footprintClear(sq)
-    local x, y, z = sq:getX(), sq:getY(), sq:getZ()
-    for dx = RadioMast.FOOTPRINT_FROM, RadioMast.FOOTPRINT_TO do
-        for dy = RadioMast.FOOTPRINT_FROM, RadioMast.FOOTPRINT_TO do
-            local s = getCell():getGridSquare(x + dx, y + dy, z)
-            if not s or not s:isOutside() or s:getRoom() then return false end
-        end
-    end
-    return true
-end
+require "RadioMast_Site"
 
 function ISPlaceRadioMast:isValid()
     return self.character:getInventory():containsTypeRecurse("RadioMast.RadioMastKit")
         and self.square:isOutside()
+        and RadioMast.checkSite(self.square:getX(),self.square:getY(),self.square:getZ())
 end
 
 function ISPlaceRadioMast:start()
@@ -51,18 +43,14 @@ local function onFillInventory(playerNum, context, items)
         if not instanceof(entry, "InventoryItem") then it = entry.items and entry.items[1] end
         if it and it:getFullType() == "RadioMast.RadioMastKit" then
             context:addOption(getText("ContextMenu_RadioMast_Build"), player, function(p)
-                local sq = p:getSquare()
-                if not sq or not footprintClear(sq) then
-                    p:Say(getText("IGUI_RadioMast_NeedSpace"))
-                    return
-                end
                 -- the builder names the tower; the name is all other factions ever see of it
                 local modal = ISTextBox:new(getCore():getScreenWidth() / 2 - 160, getCore():getScreenHeight() / 2 - 60,
                     320, 120, getText("IGUI_RadioMast_NamePrompt"), "", nil, function(_, button)
                         if button.internal ~= "OK" then return end
                         local name = button.parent.entry:getText():gsub("^%s+", ""):gsub("%s+$", "")
                         if name == "" then p:Say(getText("IGUI_RadioMast_NeedName")) return end
-                        ISTimedActionQueue.add(ISPlaceRadioMast:new(p, sq, string.sub(name, 1, 24)))
+                        getCell():setDrag(ISRadioTowerCursor:new(p, string.sub(name,1,24)),playerNum)
+                        p:setHaloNote(getText("IGUI_RadioMast_SiteHelp"), 185, 245, 207, 320)
                     end, playerNum)
                 modal:initialise()
                 modal:addToUIManager()
@@ -84,9 +72,17 @@ end
 
 function ISRepairRadioTower:start()
     self:setActionAnim("Loot")
+    self:setAnimVariable("LootPosition","Mid")
+    self.sound = self.character:playSound("GeneratorRepair")
+end
+
+function ISRepairRadioTower:stop()
+    if self.sound then self.character:stopOrTriggerSound(self.sound) end
+    ISBaseTimedAction.stop(self)
 end
 
 function ISRepairRadioTower:perform()
+    if self.sound then self.character:stopOrTriggerSound(self.sound) end
     sendClientCommand(self.character, "RadioMast", "repair", { key = self.key })
     ISBaseTimedAction.perform(self)
 end

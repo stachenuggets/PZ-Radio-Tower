@@ -1,4 +1,6 @@
 {
+    "Sandbox_RadioMast_StormInterference": "Funkstörungen durch Unwetter",
+    "Sandbox_RadioMast_StormInterference_tooltip": "Bei Unwettern und Schneestürmen rauscht es bei Live-Durchsagen auf dem allgemeinen Kanal kurz. Alle Nachrichten bleiben erhalten.",
     "Sandbox_RadioMast": "Funkturm",
     "Sandbox_RadioMast_Radius": "Verstärkungsradius",
     "Sandbox_RadioMast_Radius_tooltip": "Funkgeräte in diesem Umkreis (in Feldern) eines Turms mit Strom erhalten die erhöhte Reichweite.",

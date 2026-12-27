@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+art/cache/
+art/*.blend[0-9]*

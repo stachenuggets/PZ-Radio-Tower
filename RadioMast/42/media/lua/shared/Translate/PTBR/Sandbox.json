@@ -1,4 +1,6 @@
 {
+    "Sandbox_RadioMast_StormInterference": "Interferência de tempestades",
+    "Sandbox_RadioMast_StormInterference_tooltip": "Tempestades e nevascas causam um breve chiado nas transmissões ao vivo do canal geral. As mensagens são sempre preservadas.",
     "Sandbox_RadioMast": "Torre de rádio",
     "Sandbox_RadioMast_Radius": "Raio de reforço",
     "Sandbox_RadioMast_Radius_tooltip": "Rádios a esta distância (em quadrados) de uma torre com energia recebem o alcance reforçado.",

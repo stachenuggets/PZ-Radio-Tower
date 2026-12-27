@@ -10,6 +10,10 @@ LANGS = ["EN", "ES", "FR", "DE", "PTBR"]
 
 # ---- player-facing text: key -> (EN, ES, FR, DE, PTBR). %1, %2, %3 are filled in by the game.
 UI = {
+    "IGUI_RadioMast_SiteHelp": ("Choose a clear 4 x 4 site within four tiles. Red squares are blocked.", "Elige una zona despejada de 4 x 4 a cuatro casillas o menos. Las casillas rojas están bloqueadas.", "Choisissez une zone dégagée de 4 x 4 à quatre cases maximum. Les cases rouges sont bloquées.", "Wähle eine freie Fläche von 4 x 4 Feldern in höchstens vier Feldern Entfernung. Rote Felder sind blockiert.", "Escolha uma área livre de 4 x 4 a até quatro quadrados de distância. Os quadrados vermelhos estão bloqueados."),
+    "IGUI_RadioMast_TuneNoPower": ("This radio needs power.", "Esta radio necesita energía.", "Cette radio a besoin de courant.", "Dieses Funkgerät braucht Strom.", "Este rádio precisa de energia."),
+    "IGUI_RadioMast_TuneRange": ("This radio cannot tune to %1 MHz.", "Esta radio no puede sintonizar %1 MHz.", "Cette radio ne peut pas capter la fréquence %1 MHz.", "Dieses Funkgerät kann %1 MHz nicht empfangen.", "Este rádio não consegue sintonizar %1 MHz."),
+    "IGUI_RadioMast_Interference": ("Storm interference", "Interferencias por tormenta", "Interférences dues à la tempête", "Funkstörungen durch Unwetter", "Interferência da tempestade"),
     "IGUI_RadioMast_NamePrompt": ("Name this radio tower:", "Nombra esta torre de radio:", "Nommez cette tour radio :", "Benenne diesen Funkturm:", "Dê um nome a esta torre de rádio:"),
     "IGUI_RadioMast_NeedName": ("The tower needs a name.", "La torre necesita un nombre.", "La tour a besoin d'un nom.", "Der Turm braucht einen Namen.", "A torre precisa de um nome."),
     "IGUI_RadioMast_NeedSpace": ("I need a clear outdoor area, four squares wide.", "Necesito un área despejada al aire libre, de cuatro casillas de ancho.", "Il me faut une zone dégagée à l'extérieur, large de quatre cases.", "Ich brauche eine freie Fläche im Freien, vier Felder breit.", "Preciso de uma área livre ao ar livre, com quatro quadrados de largura."),
@@ -76,6 +80,7 @@ UI = {
 }
 
 CONTEXT = {
+    "ContextMenu_RadioMast_Tune": ("Tune to tower (%1 MHz)", "Sintonizar la torre (%1 MHz)", "Se régler sur la tour (%1 MHz)", "Turmfrequenz einstellen (%1 MHz)", "Sintonizar a torre (%1 MHz)"),
     "ContextMenu_RadioMast_Build": ("Build Radio Tower", "Construir torre de radio", "Construire une tour radio", "Funkturm bauen", "Construir torre de rádio"),
     "ContextMenu_RadioMast_Messages": ("Tower Messages", "Mensajes de la torre", "Messages de la tour", "Turm-Nachrichten", "Mensagens da torre"),
     "ContextMenu_RadioMast_Repair": ("Repair Radio Tower", "Reparar torre de radio", "Réparer la tour radio", "Funkturm reparieren", "Reparar torre de rádio"),
@@ -105,6 +110,8 @@ MOVEABLES = {
 }
 
 SANDBOX = {
+    "Sandbox_RadioMast_StormInterference": ("Storm interference", "Interferencias por tormenta", "Interférences dues aux tempêtes", "Funkstörungen durch Unwetter", "Interferência de tempestades"),
+    "Sandbox_RadioMast_StormInterference_tooltip": ("Storms and blizzards add a burst of static to live general broadcasts. Messages are always preserved.", "Las tormentas y ventiscas añaden un breve ruido de estática a las transmisiones en directo del canal general. Los mensajes siempre se conservan.", "Les tempêtes et les blizzards provoquent un bref grésillement pendant les émissions en direct sur le canal général. Les messages sont toujours conservés.", "Bei Unwettern und Schneestürmen rauscht es bei Live-Durchsagen auf dem allgemeinen Kanal kurz. Alle Nachrichten bleiben erhalten.", "Tempestades e nevascas causam um breve chiado nas transmissões ao vivo do canal geral. As mensagens são sempre preservadas."),
     "Sandbox_RadioMast": ("Radio Tower", "Torre de radio", "Tour radio", "Funkturm", "Torre de rádio"),
     "Sandbox_RadioMast_Radius": ("Boost radius", "Radio de refuerzo", "Rayon d'amplification", "Verstärkungsradius", "Raio de reforço"),
     "Sandbox_RadioMast_Radius_tooltip": ("Radios within this many tiles of a powered tower get the boosted range.", "Las radios a esta distancia (en casillas) de una torre con energía reciben el alcance reforzado.", "Les radios à cette distance (en cases) d'une tour alimentée reçoivent la portée amplifiée.", "Funkgeräte in diesem Umkreis (in Feldern) eines Turms mit Strom erhalten die erhöhte Reichweite.", "Rádios a esta distância (em quadrados) de uma torre com energia recebem o alcance reforçado."),

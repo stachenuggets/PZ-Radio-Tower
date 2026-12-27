@@ -1,4 +1,8 @@
 {
+    "IGUI_RadioMast_SiteHelp": "Choose a clear 4 x 4 site within four tiles. Red squares are blocked.",
+    "IGUI_RadioMast_TuneNoPower": "This radio needs power.",
+    "IGUI_RadioMast_TuneRange": "This radio cannot tune to %1 MHz.",
+    "IGUI_RadioMast_Interference": "Storm interference",
     "IGUI_RadioMast_NamePrompt": "Name this radio tower:",
     "IGUI_RadioMast_NeedName": "The tower needs a name.",
     "IGUI_RadioMast_NeedSpace": "I need a clear outdoor area, four squares wide.",

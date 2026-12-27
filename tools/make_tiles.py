@@ -1,7 +1,8 @@
 """Generate the Radio Mast structure: art, texture pack, tile definition and Lua layout.
 
 The mast is a 4x4-square structure (raised concrete slab, four splayed legs at its corners,
-equipment cabinet in front) three storeys tall, like the vanilla radio tower but smaller.
+equipment cabinet in front) four storeys tall. The default source is the rendered
+Blender atlas. Pass --legacy to run the previous procedural renderer instead.
 The structure is modelled in 3D, split along the square/storey boundaries and rendered
 into one standard 128x256 sprite per (square, storey) that has anything in it.
 
@@ -23,7 +24,12 @@ STOREY = 192             # px of height per storey
 STOREYS = 4
 MAST_CELL = (3, 3, 0)    # the square the radio object (cabinet) stands on: front corner of the slab
 SL = 3                   # slab thickness (px): thin, it is only art and a tall edge would overdraw characters' feet
-SOLID_CELLS = []   # collision is per whole square: the leg footings are small blocks inside squares in the middle of the pad, so they must not block
+FOOTINGS = (1, 3, 4, 7)  # Four inner ground cells; the outer ring remains walkable.
+
+# This order is fixed by the existing Workshop mod, including its saved worlds.
+CELLS = [(3,3,0),(1,1,0),(0,3,0),(1,2,0),(2,1,0),(3,0,0),
+         (1,3,0),(2,2,0),(3,1,0),(2,3,0),(3,2,0)]
+CELLS += [(i,j,k) for k in (1,2,3) for i,j in [(1,1),(1,2),(2,1),(2,2)]]
 
 # Live Wire look: clean flat faces, pale grey-green metal, thin darker edges, no grain
 STEEL = (178, 186, 184, 255)
@@ -243,17 +249,39 @@ def floor_tile():
     return im.resize((128, 64), Image.LANCZOS)
 
 
-def build():
+def legacy_frames():
     s = build_structure()
     frames = {}
     for c, (im, _) in s.cells.items():
         fr = im.resize((W, H), Image.LANCZOS)
         if fr.getchannel("A").getbbox():
             frames[c] = fr
-    # mast square first (index 0), then back-to-front
+    return frames, build_structure(True).cells[MAST_CELL][0].resize((W,H), Image.LANCZOS), floor_tile()
+
+
+def rendered_frames():
+    path = os.path.join(os.path.dirname(__file__), "..", "art", SHEET + ".png")
+    with Image.open(path) as source:
+        if source.size != (1024, 1024) or source.mode != "RGBA":
+            raise ValueError("Expected a 1024 x 1024 RGBA atlas")
+        def crop(i, height=H):
+            x,y = W*(i%8), H*(i//8)
+            tile = source.crop((x, y, x+W, y+height))
+            if not tile.getbbox():
+                raise ValueError(f"Empty sprite {i}")
+            return tile
+        frames = {c: crop(i) for i,c in enumerate(CELLS)}
+        return frames, crop(23), crop(24, 64)
+
+
+def build():
+    legacy = "--legacy" in sys.argv
+    frames, alert_frame, pad = legacy_frames() if legacy else rendered_frames()
+    # Mast square first (index 0), then back-to-front.
     keys = [MAST_CELL] + sorted((c for c in frames if c != MAST_CELL), key=lambda c: (c[2], c[0] + c[1], c[0]))
+    if keys != CELLS:
+        raise ValueError("Layout changed relative to the existing RadioMast save format")
     index = {c: n for n, c in enumerate(keys)}
-    alert_frame = build_structure(True).cells[MAST_CELL][0].resize((W, H), Image.LANCZOS)
     ALERT = len(keys)                       # sprite index of the mast square with the red screen
     cols = 8
     FLOOR = ALERT + 1                       # sprite index of the concrete pad floor tile
@@ -270,10 +298,14 @@ def build():
     atlas.paste(alert_frame, (ax, ay))
     ents.append(("%s_%d" % (SHEET, ALERT), ax, ay, W, H, 0, 0, W, H))
     fx, fy = (FLOOR % cols) * W, (FLOOR // cols) * H
-    atlas.paste(floor_tile(), (fx, fy))
+    atlas.paste(pad, (fx, fy))
     # floors are stored like every sprite: in a 128x256 frame with the diamond at the bottom,
     # i.e. trimmed rect 128x64 offset (0, 192) inside an original frame of 128x256 (as vanilla)
     ents.append(("%s_%d" % (SHEET, FLOOR), fx, fy, 128, 64, 0, 192, 128, 256))
+    if not legacy:
+        from make_states import extend_atlas
+        atlas, ents = extend_atlas(atlas, ents)
+        rows = (len(ents) + cols - 1) // cols
     buf = io.BytesIO()
     atlas.save(buf, "PNG")
     pack = write_pack(1, [dict(name=SHEET + "0", flag=1, ents=ents, png=buf.getvalue())])
@@ -284,18 +316,35 @@ def build():
         ("IsMoveAble", ""), ("IsoType", "IsoRadio"), ("Material", "Electric"),
         ("PickUpWeight", "400"), ("signal", "radio"), ("solidtrans", ""),
     ]
-    solid = {index[c] for c in SOLID_CELLS if c in index}     # leg footings block movement
+    # Use the vanilla radio tower's non-destructive pedestrian and vehicle flags.
+    # HitByCar would allow a vehicle to delete one section independently.
+    footing_props = [("BlocksPlacement", ""), ("MaterialType", "Metal"),
+                     ("PhysicsShape", "Tree"), ("StopCar", ""), ("solidtrans", "")]
     floor_props = [("diamondFloor", ""), ("exterior", ""), ("solidfloor", "")]
-    tile_list = [mast_props] + [mast_props if n == ALERT else (floor_props if n == FLOOR else
-                                ([("solidtrans", "")] if n in solid else []))
-                                for n in range(1, cols * rows)]
+    tile_list = [[] for _ in range(cols * rows)]
+    for n in (0, ALERT):
+        tile_list[n] = mast_props
+    tile_list[FLOOR] = floor_props
+    if not legacy:
+        for n in (25, 26, 27, 28):
+            tile_list[n] = mast_props
+        for n in FOOTINGS:
+            tile_list[n] = footing_props
+        for n in (*range(11, 23), 29, 30, 31, 32):
+            tile_list[n] = [("BlocksPlacement", "")]
     tdef = write_tiles(1, [dict(name=SHEET, img=SHEET + ".png", cols=cols, rows=rows, one=1, tiles=tile_list)])
 
     root = os.path.join(os.path.dirname(__file__), "..")
     out = os.path.join(root, "RadioMast", "common", "media")
     os.makedirs(os.path.join(out, "texturepacks"), exist_ok=True)
-    open(os.path.join(out, "texturepacks", SHEET + ".pack"), "wb").write(pack)
+    if not legacy:
+        from depth_radiomast import build_depth
+        build_depth(atlas, CELLS, out)
     open(os.path.join(out, SHEET + ".tiles"), "wb").write(tdef)
+    if "--definitions-only" in sys.argv:
+        print("Wrote tile definitions and depth data only.")
+        return
+    open(os.path.join(out, "texturepacks", SHEET + ".pack"), "wb").write(pack)
 
     # Lua layout: every other piece, relative to the mast square
     pieces = [(c[0] - MAST_CELL[0], c[1] - MAST_CELL[1], c[2], "%s_%d" % (SHEET, index[c]))
@@ -316,7 +365,6 @@ def build():
     # preview: pieces drawn where the game would draw them, back to front
     pw, ph = N * 128 + 128, N * 64 + STOREY * STOREYS + 192
     prev = Image.new("RGBA", (pw, ph), (74, 86, 70, 255))
-    pad = floor_tile()
     for i in range(N):                      # the pad floor goes down first, like the game draws it
         for j in range(N):
             prev.alpha_composite(pad, ((i - j) * 64 + N * 64, (i + j) * 32 - 32 + STOREY * STOREYS + 224))
@@ -327,7 +375,7 @@ def build():
         prev.alpha_composite(frames[c], (ox, oy))
     os.makedirs(os.path.join(root, "docs"), exist_ok=True)
     prev.save(os.path.join(root, "docs", "structure_preview.png"))
-    print("ok: %d sprites, %d bytes pack, %d bytes tiles" % (len(keys), len(pack), len(tdef)))
+    print("ok: %d sprites, %d bytes pack, %d bytes tiles" % (len(ents), len(pack), len(tdef)))
 
 
 if __name__ == "__main__":

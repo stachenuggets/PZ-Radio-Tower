@@ -1,4 +1,5 @@
 {
+    "ContextMenu_RadioMast_Tune": "Se régler sur la tour (%1 MHz)",
     "ContextMenu_RadioMast_Build": "Construire une tour radio",
     "ContextMenu_RadioMast_Messages": "Messages de la tour",
     "ContextMenu_RadioMast_Repair": "Réparer la tour radio",

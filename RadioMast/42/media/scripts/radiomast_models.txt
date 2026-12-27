@@ -1,0 +1,9 @@
+module Base
+{
+    model RadioMastKit_Ground
+    {
+        mesh = WorldItems/RadioMastKit_Ground,
+        texture = WorldItems/RadioMastKit_Ground,
+        scale = 0.125,
+    }
+}

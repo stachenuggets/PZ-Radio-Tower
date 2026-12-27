@@ -1,4 +1,6 @@
 {
+    "Sandbox_RadioMast_StormInterference": "Storm interference",
+    "Sandbox_RadioMast_StormInterference_tooltip": "Storms and blizzards add a burst of static to live general broadcasts. Messages are always preserved.",
     "Sandbox_RadioMast": "Radio Tower",
     "Sandbox_RadioMast_Radius": "Boost radius",
     "Sandbox_RadioMast_Radius_tooltip": "Radios within this many tiles of a powered tower get the boosted range.",

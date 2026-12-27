@@ -7,6 +7,7 @@ require "ISUI/ISTextBox"
 require "ISUI/ISModalDialog"
 require "ISUI/ISLabel"
 require "RadioMast_Config"
+require "RadioMast_Tuning"
 
 -- Tower windows: the inbox (read, reply, delete, rename), the compose window, and the admin
 -- window. All data comes from the server (RadioMast_Mail.lua); nothing is trusted from here.
@@ -411,8 +412,8 @@ Events.OnServerCommand.Add(function(module, command, args)
         if p then pcall(p.setHaloNote, p, T("IGUI_RadioMast_Alert", args.name), 255, 90, 80, 300) end
     elseif command == "net" then
         -- general-channel chatter, heard on a radio tuned to the network frequency
-        RadioMastUI.chime()
-        local p = getPlayer()
+        local p = args.playerNum and getSpecificPlayer(args.playerNum) or getPlayer()
+        if not p or not RadioMast.receiveBroadcast(p, args.storm == true) then return end
         local line = T("IGUI_RadioMast_NetLine", args.tower, args.who, args.text)
         if p and not pcall(p.addLineChatElement, p, line, 0.55, 0.85, 1.0) then p:Say(line) end
     elseif command == "adminlist" then
@@ -425,8 +426,14 @@ end)
 -- ---------------------------------------------------------------- right-click entries
 
 -- sprite of any piece -> where the tower's mast square is relative to it
-local OFFSET = { [RadioMast.MAST_SPRITE] = { 0, 0, 0 }, [RadioMast.MAST_SPRITE_ALERT] = { 0, 0, 0 } }
-for _, p in ipairs(RadioMast.PIECES) do OFFSET[p[4]] = { p[1], p[2], p[3] } end
+local OFFSET = {}
+for _, name in ipairs(RadioMast.SPRITE_LIST) do OFFSET[name] = { 0, 0, 0 } end
+for _, p in ipairs(RadioMast.PIECES) do
+    local offset = { p[1], p[2], p[3] }
+    OFFSET[p[4]] = offset
+    local lit = RadioMast.BEACON_LIT and RadioMast.BEACON_LIT[p[4]]
+    if lit then OFFSET[lit] = offset end
+end
 
 local function mastKeyOf(obj)
     local spr = obj:getSprite()

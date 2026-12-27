@@ -1,4 +1,8 @@
 {
+    "IGUI_RadioMast_SiteHelp": "Choisissez une zone dégagée de 4 x 4 à quatre cases maximum. Les cases rouges sont bloquées.",
+    "IGUI_RadioMast_TuneNoPower": "Cette radio a besoin de courant.",
+    "IGUI_RadioMast_TuneRange": "Cette radio ne peut pas capter la fréquence %1 MHz.",
+    "IGUI_RadioMast_Interference": "Interférences dues à la tempête",
     "IGUI_RadioMast_NamePrompt": "Nommez cette tour radio :",
     "IGUI_RadioMast_NeedName": "La tour a besoin d'un nom.",
     "IGUI_RadioMast_NeedSpace": "Il me faut une zone dégagée à l'extérieur, large de quatre cases.",

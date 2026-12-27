@@ -1,4 +1,5 @@
 {
+    "ContextMenu_RadioMast_Tune": "Turmfrequenz einstellen (%1 MHz)",
     "ContextMenu_RadioMast_Build": "Funkturm bauen",
     "ContextMenu_RadioMast_Messages": "Turm-Nachrichten",
     "ContextMenu_RadioMast_Repair": "Funkturm reparieren",

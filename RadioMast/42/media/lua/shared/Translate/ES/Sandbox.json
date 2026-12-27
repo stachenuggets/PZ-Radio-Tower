@@ -1,4 +1,6 @@
 {
+    "Sandbox_RadioMast_StormInterference": "Interferencias por tormenta",
+    "Sandbox_RadioMast_StormInterference_tooltip": "Las tormentas y ventiscas añaden un breve ruido de estática a las transmisiones en directo del canal general. Los mensajes siempre se conservan.",
     "Sandbox_RadioMast": "Torre de radio",
     "Sandbox_RadioMast_Radius": "Radio de refuerzo",
     "Sandbox_RadioMast_Radius_tooltip": "Las radios a esta distancia (en casillas) de una torre con energía reciben el alcance reforzado.",

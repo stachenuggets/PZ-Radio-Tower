@@ -6,16 +6,16 @@ A **Project Zomboid Build 42** mod. Build a powered radio tower that extends rad
 
 ## Features
 
-- **Buildable radio tower.** A 4x4 concrete pad, a four-storey lattice mast (about 12 m) with an antenna platform and beacon, and an equipment cabinet in front. The cabinet is a real radio object, so you click it for the normal radio window.
-- **Map-wide range.** Radios within 15 tiles of a *powered* tower get a 30000-tile transmit range. That covers radios in a player's inventory (including bags) and placed radios, including the tower's own.
+- **Buildable radio tower.** A four-storey lattice mast rises from a 4 × 4 concrete pad. Click the front cabinet to use the radio. The beacon flashes on powered towers from 19:00 to 06:00 in game.
+- **Map-wide range.** Two-way radios within 15 tiles of a loaded, powered tower get at least 30,000 tiles of transmit range. This covers radios in bags, placed radios and the tower's own radio. The original range returns when the last tower covering that radio goes offline or falls out of range.
 - **Tower messages.** Leave messages for other towers from a tower's *Tower Messages* window.
   - Send to one tower, to **every tower of a faction**, or on the **general channel** (all towers).
-  - A tower with no power queues incoming mail and delivers it when power returns.
+  - A tower without power or in an unloaded area queues incoming mail until it is loaded and powered again.
   - The cabinet screen turns **red** (with a lamp on top) while unread mail waits. Nearby players hear a chime and get a note when mail arrives.
   - Each tower keeps its newest messages (default 50).
-- **General channel on handheld radios.** General-channel messages are also heard, as a line of radio chatter, by players near a powered tower who carry a turned-on two-way radio tuned to the network frequency (default 127500).
+- **General channel on handheld radios.** Near a powered tower, a two-way radio tuned to the network receives general messages as text with a sound cue. Optional storm interference adds static during storms and blizzards. The text stays readable.
 - **Power rules like vanilla.** Until the world's power shutoff, towers work anywhere outdoors. After it they need a generator or Live Wire.
-- **Upkeep.** A running tower wears down (default: 60 in-game days). Repair it from its right-click menu with a screwdriver, electronics scrap and electric wire (Electrical level 2). A worn-out tower stops working.
+- **Upkeep.** The cabinet shows rust below 25% condition. A worn-out tower stops working after 60 in-game days by default. Right-click to repair it with a screwdriver, electronics scrap and electric wire (Electrical level 2). Each repair restores up to 25 percentage points.
 - **Zombie noise.** A running tower makes noise (default radius 20), so bases have a reason to defend theirs.
 - **Moving a tower keeps its mail.** Pick a tower up and place it again and it keeps its name, messages and condition. The next tower placed by the same player or faction claims it, within three in-game days.
 - **Admin window.** Staff get a *Radio Tower Admin* entry: every tower with its owner, faction, power, unread and message counts and condition. Teleport to a tower, delete its mail or remove it.
@@ -28,8 +28,9 @@ A **Project Zomboid Build 42** mod. Build a powered radio tower that extends rad
 ## Using it
 
 1. Craft a **Radio Tower Kit** (Electrical category, Electricity 4). It needs 8 metal pipes, 4 sheet metal, 10 scrap metal, 6 electric wire, 2 electronics scrap, a radio receiver and a radio transmitter. A screwdriver and a wrench are used but not consumed.
-2. Right-click the kit and choose **Build Radio Tower**. You need a clear, outdoor, 4x4 area. You build from the *front corner* of the pad and it extends away from you. You are asked to **name the tower**.
-3. Power it, then right-click any part of it for **Mast Messages** or the radio's **Device Options**.
+2. Right-click the kit, choose **Build Radio Tower** and name the tower. Move the preview to a clear outdoor 4 × 4 site within four tiles. Red squares are blocked. Leave room overhead for the mast.
+3. Power it, then right-click the tower for **Tower Messages** or the radio's **Device Options**.
+4. Right-click a compatible handheld two-way radio and choose **Tune to tower**. It needs power and must support the network frequency (127.5 MHz by default).
 
 ### Privacy
 
@@ -55,6 +56,7 @@ All options are in **Sandbox > Radio Tower** (and are server settings in multipl
 | Days until worn out | `60` | In-game days a running tower lasts before it needs repairs (0 = never) |
 | Noise radius | `20` | How far zombies hear a running tower (0 = silent) |
 | Network frequency | `127500` | Radios tuned here hear general-channel messages |
+| Storm interference | off | Adds static to general-channel reception in storms, tropical storms and blizzards |
 | Messages per tower | `50` | Mailbox size |
 | Kit loot multiplier | `1.0` | How often the kit spawns as world loot (0 = never, only crafted). Only affects containers not yet looted |
 
@@ -62,25 +64,36 @@ Craft costs are in `RadioMast/42/media/scripts/radiomast_recipes.txt`.
 
 ## Status and known limits
 
-- Tested in **singleplayer**. The newest features (upkeep, moving a tower, faction and general channels, the admin window, the chime and radio chatter, translations, sandbox options) have **not been run in game yet**. Multiplayer is what it is designed for (server-authoritative, messages stay on the server) but it has **not been tested on a dedicated server**.
-- General-channel messages appear as chat-bubble text for players with a tuned radio. They are not real radio audio: the game's transmission call can't be used safely from Lua.
-- One orientation only; a 4x4 structure cannot be rotated.
+- Dedicated-server multiplayer still needs testing. The server controls tower placement, power, range and stored messages.
+- General messages appear as chat-bubble text. The radio plays a sound cue without reading messages aloud.
+- The 4 × 4 structure has one orientation.
 - A tower that vanishes is remembered for three in-game days. If nobody places a matching tower in that time, its mail is lost.
-- Only the cabinet blocks movement; the pad, footings and lattice can be walked through.
+- The cabinet and four footings block movement. The rest of the pad is walkable.
+- The kit appears as a 3D case when dropped. The built tower uses Blender renders with per-tile depth maps.
 
 ## Development
 
-The tower's art, texture pack and tile definition are **generated**: the structure is modelled in 3D, cut into one 128x256 sprite per square and storey, and written as a `.pack`, a `.tiles` file and a Lua layout.
+To test locally, copy the repository's `RadioMast` folder into `Zomboid/mods`. Use one copy of the mod ID at a time. If the Workshop version is also installed, check which copy loads and restart the game after changing the texture pack.
+
+Run the regression tests from the repository root with Lua 5.1 or newer. They simulate the game APIs to check placement, radio coverage, cabinet power and beacon timing.
+
+```sh
+lua tests/placement.lua
+lua tests/coverage.lua
+lua tests/beacon.lua
+```
+
+The playable files are included. To rebuild from the supplied artwork, install Python 3 and Pillow and run these commands from the repository root. See [the artwork guide](art/README.md) for Blender edits, depth maps and exporting the dropped kit.
 
 ```
-python tools/make_tiles.py   # sprites, RadioMast/common/media/*, shared/RadioMast_Layout.lua, docs/structure_preview.png
-python tools/make_art.py     # poster.png and docs/preview.png
+python tools/make_tiles.py   # pack, tile definitions, geometry, Lua layout and structure preview
+python tools/make_art.py     # poster.png, docs/preview.png and inventory icon
 python tools/make_translations.py  # Translate/<LANG>/*.json (EN, ES, FR, DE, PTBR)
 python tools/make_sound.py   # the mail chime, media/sound/RadioMastAlert.wav
-python tools/package.py      # builds the Workshop upload folder
+python tools/package.py ../RadioTower-upload
 ```
 
-Needs Python 3 and Pillow. `tools/pzfmt.py` reads and writes the `.pack` and `.tiles` formats (checked byte for byte against Live Wire's files).
+Choose a new directory for the last command. The packager deletes and recreates its destination. It prepares files locally for the Workshop uploader.
 
 ```
 RadioMast/            the mod (copy to Zomboid/mods to test)
@@ -88,6 +101,7 @@ RadioMast/            the mod (copy to Zomboid/mods to test)
   42/media/scripts/   items, craft recipe, sound
   42/media/sandbox-options.txt   server options
   common/media/       generated texture pack and tile definition
+art/                  Blender scenes, artwork and the source atlas
 tools/                generators (art, tiles, translations, sound) and packaging
 workshop/             Workshop listing (workshop.txt)
 docs/                 preview images

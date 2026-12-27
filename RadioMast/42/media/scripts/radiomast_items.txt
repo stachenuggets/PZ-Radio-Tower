@@ -8,6 +8,7 @@ module RadioMast
         ItemType = base:normal,
         Weight = 25.0,
         Icon = RadioMastKit,
+        WorldStaticModel = RadioMastKit_Ground,
         Tooltip = Tooltip_RadioMastKit,
     }
 

@@ -1,4 +1,5 @@
 {
+    "ContextMenu_RadioMast_Tune": "Tune to tower (%1 MHz)",
     "ContextMenu_RadioMast_Build": "Build Radio Tower",
     "ContextMenu_RadioMast_Messages": "Tower Messages",
     "ContextMenu_RadioMast_Repair": "Repair Radio Tower",

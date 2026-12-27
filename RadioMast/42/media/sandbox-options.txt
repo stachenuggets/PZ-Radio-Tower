@@ -53,3 +53,9 @@ option RadioMast.KitLoot
     type = double, min = 0.0, max = 10.0, default = 1.0,
     page = RadioMast, translation = RadioMast_KitLoot,
 }
+
+option RadioMast.StormInterference
+{
+    type = boolean, default = false,
+    page = RadioMast, translation = RadioMast_StormInterference,
+}

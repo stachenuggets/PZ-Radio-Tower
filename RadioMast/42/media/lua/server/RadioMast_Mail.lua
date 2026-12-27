@@ -1,4 +1,5 @@
 require "RadioMast_Config"
+require "RadioMast_Weather"
 require "RadioMast_Server"
 
 -- Tower mailboxes. Messages live in server-only mod data (never broadcast to clients); a client
@@ -195,24 +196,15 @@ local function deliver(from, player, to, text, chan)
     return online
 end
 
-local function hasTunedRadio(inv, freq)
-    local items = inv:getItems()
-    for i = 0, items:size() - 1 do
-        local it = items:get(i)
-        local dd = it.getDeviceData and it:getDeviceData()
-        if dd and dd:getIsTurnedOn() and dd:getIsTwoWay() and dd:getChannel() == freq then return true end
-        if instanceof(it, "InventoryContainer") and hasTunedRadio(it:getInventory(), freq) then return true end
-    end
-    return false
-end
-
 -- general-channel messages are public: anyone near a powered tower who carries a turned-on
 -- two-way radio tuned to the network frequency hears them as radio chatter
 local function announceNet(from, sender, text)
     local freq = RadioMast.opt("NetworkFrequency")
+    local storm = RadioMast.stormActive()
     for _, p in ipairs(Core.onlinePlayers()) do
-        if Core.nearTower(p:getX(), p:getY()) and hasTunedRadio(p:getInventory(), freq) then
-            reply(p, "net", { tower = from.name or "", who = sender:getUsername(), text = text })
+        if Core.nearTower(p:getX(), p:getY()) and RadioMast.radioReceiver(p:getInventory(), freq) then
+            reply(p, "net", { tower = from.name or "", who = sender:getUsername(), text = text,
+                              storm = storm, playerNum = not isServer() and p:getPlayerNum() or nil })
         end
     end
 end
@@ -224,8 +216,9 @@ local function hasScrewdriver(inv)
 end
 
 local function consume(item)
-    item:getContainer():Remove(item)
-    sendRemoveItemFromContainer(item:getContainer(), item)
+    local container = item:getContainer()
+    container:Remove(item)
+    sendRemoveItemFromContainer(container, item)
 end
 
 -- ---------- admin ----------
@@ -312,7 +305,7 @@ local function onClientCommand(module, command, player, args)
         sendInbox(player, m, false)
 
     elseif command == "repair" then
-        local m = reachable(player, byPosition(args))
+        local m, obj, sq = reachable(player, byPosition(args))
         if not m then return end
         if (m.cond or 100) >= 99.5 then problem(player, "Problem_FullCondition") return end
         if player:getPerkLevel(Perks.Electricity) < 2 then problem(player, "Problem_NeedSkill", 2) return end
@@ -324,6 +317,8 @@ local function onClientCommand(module, command, player, args)
         consume(scrap)
         consume(wire)
         m.cond = math.min(100, (m.cond or 100) + REPAIR_STEP)
+        m.on = Core.mastPowered(obj, sq, m)
+        Core.setAlert(obj, m.on and (m.unread or 0) > 0)
         pcall(addXp, player, Perks.Electricity, 4)
         reply(player, "info", { k = K .. "Repaired", a1 = math.floor(m.cond) .. "%" })
 
