@@ -62,6 +62,9 @@ end
 
 -- Power and mechanical failure take precedence over mail.
 local function setAlert(obj, on)
+    -- a multiplayer client loads this file too, without the tower records: the server alone
+    -- picks sprites, else every tower is repainted as civilian
+    if isClient() then return end
     local sq = obj:getSquare()
     if not sq then return end
     local m = masts()[key(sq:getX(),sq:getY(),sq:getZ())]
@@ -102,6 +105,7 @@ local function hasSprite(sq,base,wanted)
 end
 
 local function ensurePieces(m)
+    if isClient() then return end
     for _, p in ipairs(RadioMast.PIECES) do
         local x, y, z = m.x + p[1], m.y + p[2], m.z + p[3]
         local sq = getCell():getGridSquare(x, y, z)
@@ -154,6 +158,7 @@ local function setFloor(sq, name)
 end
 
 local function buildPad(m)
+    if isClient() then return end
     m.pad = m.pad or {}
     for dx = RadioMast.FOOTPRINT_FROM, RadioMast.FOOTPRINT_TO do
         for dy = RadioMast.FOOTPRINT_FROM, RadioMast.FOOTPRINT_TO do

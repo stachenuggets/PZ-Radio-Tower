@@ -1,5 +1,6 @@
 -- Run from the repository root with lua tests/coverage.lua (Lua 5.1 or newer).
 -- Exercise the real server callbacks with just the world/radio API stubbed.
+function isClient() return false end
 local lua = "RadioMast/42/media/lua/"
 package.path = lua .. "shared/?.lua;" .. lua .. "server/?.lua;" .. package.path
 local function event()

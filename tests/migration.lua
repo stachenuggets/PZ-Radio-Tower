@@ -1,4 +1,5 @@
 -- Real registry callbacks, with a legacy save at a recently vacated square.
+function isClient() return false end
 local lua="RadioMast/42/media/lua/"
 package.path=lua.."shared/?.lua;"..lua.."server/?.lua;"..package.path
 local t=34

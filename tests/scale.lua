@@ -1,5 +1,6 @@
 -- Synthetic server load using the mod's real registry, power tick, reception,
 -- delivery and receipt code. Only Project Zomboid's Java objects are simulated.
+function isClient() return false end
 local lua="RadioMast/42/media/lua/"
 package.path=lua.."shared/?.lua;"..lua.."server/?.lua;"..package.path
 local started=os.clock()
