@@ -1,6 +1,6 @@
 name=Radio Tower
 id=RadioMast
-description=Build powered radio towers that extend radio range across the whole map, and leave messages between factions at each tower. Works with Live Wire.
+description=Build powered radio towers that extend radio range across the whole map, and leave messages between factions at each tower. Works with Live Wire. Support me: https://ko-fi.com/stachenuggets
 poster=poster.png
 versionMin=42.0.0
 modversion=1.1.0
